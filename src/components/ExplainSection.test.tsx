@@ -20,3 +20,27 @@ test('高亮框带 callout 类', () => {
   render(<ExplainSection blocks={blocks} />);
   expect(screen.getByText('这是一个高亮提醒。').closest('.callout')).not.toBeNull();
 });
+
+test('派发 directionPair', () => {
+  render(<ExplainSection blocks={[{
+    type: 'directionPair', centerLabel: 'C',
+    left:  { label: 'L', tone: 'neg' },
+    right: { label: 'R', tone: 'pos' },
+  }]} />);
+  expect(screen.getByTestId('figure-directionPair')).toBeInTheDocument();
+});
+
+test('派发 thermometerMini', () => {
+  render(<ExplainSection blocks={[{ type: 'thermometerMini', min: -10, max: 10 }]} />);
+  expect(screen.getByTestId('figure-thermometerMini')).toBeInTheDocument();
+});
+
+test('派发 numberLineMini', () => {
+  render(<ExplainSection blocks={[{ type: 'numberLineMini', min: -2, max: 2, marks: [] }]} />);
+  expect(screen.getByTestId('figure-numberLineMini')).toBeInTheDocument();
+});
+
+test('派发 altitudeMini', () => {
+  render(<ExplainSection blocks={[{ type: 'altitudeMini', items: [] }]} />);
+  expect(screen.getByTestId('figure-altitudeMini')).toBeInTheDocument();
+});
