@@ -155,3 +155,34 @@ input[type="text"], input[type="number"], textarea {
   transform: translateY(-50%);
   pointer-events: none;
 }
+
+/* 顶部单元切换 tab */
+.unit-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 8px 20px 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+  flex-wrap: wrap;
+}
+.unit-tabs .unit-tab {
+  border: 1px solid var(--line);
+  border-bottom: none;
+  background: var(--bg);
+  border-radius: 10px 10px 0 0;
+  padding: 8px 14px;
+  font-size: 14px;
+  color: var(--muted);
+  min-height: 36px;
+  margin-bottom: -1px; /* 让 current tab 的下边线跟 .unit-tabs 边线接上 */
+}
+.unit-tabs .unit-tab:hover {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+.unit-tabs .unit-tab.current {
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 700;
+  border-bottom-color: var(--card);
+}
