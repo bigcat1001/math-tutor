@@ -1,4 +1,10 @@
 import type { WidgetSpec } from '../lib/types';
+import { CircleAnimator } from './CircleAnimator';
+import { SectorViewer } from './SectorViewer';
+import { Cylinder3D } from './Cylinder3D';
+import { CylinderUnfold } from './CylinderUnfold';
+import { Cone3D } from './Cone3D';
+import { SystemEquationSolver } from './SystemEquationSolver';
 import { MoneyLedger } from './MoneyLedger';
 import { Thermometer } from './Thermometer';
 import { ElevatorFloors } from './ElevatorFloors';
@@ -68,6 +74,18 @@ export function Widget({ spec }: { spec: WidgetSpec }) {
       return <TermCombiner {...spec} />;
     case 'anglePlay':
       return <AnglePlay {...spec} />;
+    case 'circleAnimator':
+      return <CircleAnimator {...spec} />;
+    case 'sectorViewer':
+      return <SectorViewer {...spec} />;
+    case 'cylinder3D':
+      return <Cylinder3D {...spec} />;
+    case 'cylinderUnfold':
+      return <CylinderUnfold {...spec} />;
+    case 'cone3D':
+      return <Cone3D {...spec} />;
+    case 'systemEquationSolver':
+      return <SystemEquationSolver {...spec} />;
     default:
       return <div className="widget widget-error">（这个互动暂时还没做好）</div>;
   }
