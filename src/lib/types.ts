@@ -1,8 +1,16 @@
-// 一个讲解块：普通段落 / 高亮提醒框 / 表格
+// 辅助类型:方向终端、数轴标记
+export type DirectionEnd = { arrowText?: string; label: string; tone: 'pos' | 'neg' | 'neutral' };
+export type NumberLineMark = { value: number; label?: string; tone?: 'pos' | 'neg' | 'neutral' };
+
+// 一个讲解块:普通段落 / 高亮提醒框 / 表格 / 4 种小插图
 export type ExplainBlock =
   | { type: 'p'; text: string }
   | { type: 'callout'; text: string }
-  | { type: 'table'; headers: string[]; rows: string[][] };
+  | { type: 'table'; headers: string[]; rows: string[][] }
+  | { type: 'directionPair'; centerLabel: string; left: DirectionEnd; right: DirectionEnd }
+  | { type: 'thermometerMini'; min: number; max: number; aboveLabel?: string; belowLabel?: string; zeroNote?: string }
+  | { type: 'numberLineMini'; min: number; max: number; step?: number; marks: NumberLineMark[]; connectors?: { from: number; to: number; label?: string }[]; directionLabels?: { left?: string; right?: string } }
+  | { type: 'altitudeMini'; items: { value: number; label: string; shape: 'peak' | 'basin' | 'flat' }[]; seaLevelLabel?: string };
 
 // 交互演示组件的配置（判别联合，kind 决定用哪个组件）
 export type WidgetSpec =
