@@ -61,6 +61,11 @@ export type ExplainBlock =
       showDiameter?: boolean;
       showCircumference?: boolean;
       centerLabel?: string;
+    }
+  | { type: 'termGrid';
+      rows: string[];
+      cols: string[];
+      cells: string[][];
     };
 
 // 交互演示组件的配置（判别联合，kind 决定用哪个组件）
@@ -204,6 +209,21 @@ export type WidgetSpec =
       equations: [string, string];
       method: 'substitution' | 'elimination';
       steps: { equation: string; note?: string }[];
+    }
+  | { kind: 'polynomialMultiplier';
+      left: string[];
+      right: string[];
+      cells: string[][];
+    }
+  | { kind: 'factoringTree';
+      original: string;
+      steps: { expression: string; note?: string }[];
+      result: string;
+    }
+  | { kind: 'transformVisualizer';
+      mode: 'translation' | 'rotation' | 'axisSymmetry' | 'centerSymmetry';
+      points: [number, number][];
+      config: { dx?: number; dy?: number; angle?: number; axis?: 'x' | 'y' | 'line'; center?: [number, number] };
     };
 
 // 一道练习题
