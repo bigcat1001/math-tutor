@@ -57,6 +57,13 @@ export type WidgetSpec =
       dividend: number;
       divisor: number;
       maxDigits: number;
+    }
+  | { kind: 'spinner';
+      sectors: { label: string; color: string; weight: number }[];
+      showFrequency?: boolean;
+    }
+  | { kind: 'diceRoller';
+      faces: number;
     };
 
 // 一道练习题
