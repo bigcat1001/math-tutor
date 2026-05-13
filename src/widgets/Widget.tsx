@@ -27,6 +27,9 @@ import { SignedAddition } from './SignedAddition';
 import { AlgebraTree } from './AlgebraTree';
 import { TermCombiner } from './TermCombiner';
 import { AnglePlay } from './AnglePlay';
+import { PolynomialMultiplier } from './PolynomialMultiplier';
+import { FactoringTree } from './FactoringTree';
+import { TransformVisualizer } from './TransformVisualizer';
 
 export function Widget({ spec }: { spec: WidgetSpec }) {
   switch (spec.kind) {
@@ -86,6 +89,12 @@ export function Widget({ spec }: { spec: WidgetSpec }) {
       return <Cone3D {...spec} />;
     case 'systemEquationSolver':
       return <SystemEquationSolver {...spec} />;
+    case 'polynomialMultiplier':
+      return <PolynomialMultiplier {...spec} />;
+    case 'factoringTree':
+      return <FactoringTree {...spec} />;
+    case 'transformVisualizer':
+      return <TransformVisualizer {...spec} />;
     default:
       return <div className="widget widget-error">（这个互动暂时还没做好）</div>;
   }
