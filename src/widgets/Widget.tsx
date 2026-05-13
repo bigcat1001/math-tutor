@@ -16,6 +16,7 @@ import { Cuboid3D } from './Cuboid3D';
 import { BoxNet } from './BoxNet';
 import { VolumeFill } from './VolumeFill';
 import { JourneyAnimator } from './JourneyAnimator';
+import { UnitConversion3D } from './UnitConversion3D';
 
 export function Widget({ spec }: { spec: WidgetSpec }) {
   switch (spec.kind) {
@@ -53,6 +54,8 @@ export function Widget({ spec }: { spec: WidgetSpec }) {
       return <VolumeFill {...spec} />;
     case 'journeyAnimator':
       return <JourneyAnimator {...spec} />;
+    case 'unitConversion3D':
+      return <UnitConversion3D {...spec} />;
     default:
       return <div className="widget widget-error">（这个互动暂时还没做好）</div>;
   }

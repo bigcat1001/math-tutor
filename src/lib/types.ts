@@ -114,6 +114,11 @@ export type WidgetSpec =
       durationSec: number;
       trackLength: number;
       unit?: string;
+    }
+  | { kind: 'unitConversion3D';
+      bigSide: number; bigUnit: string;
+      smallSide: number; smallUnit: string;
+      label?: string;
     };
 
 // 一道练习题
