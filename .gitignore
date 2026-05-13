@@ -25,3 +25,6 @@ dist-ssr
 
 # brainstorming companion sessions
 .superpowers/
+
+# parent's manual backup
+backups/
