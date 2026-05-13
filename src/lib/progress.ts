@@ -9,8 +9,6 @@ export type ConceptProgress = {
 };
 export type Progress = { version: 1; concepts: Record<string, ConceptProgress> };
 
-const EMPTY: Progress = { version: 1, concepts: {} };
-
 const listeners = new Set<() => void>();
 function notify() { listeners.forEach((cb) => cb()); }
 export function subscribeProgress(cb: () => void): () => void {
