@@ -1,5 +1,6 @@
 import type { Unit } from '../../lib/types';
 import { conceptDeeperNumberLine } from './concept-1-deeper-number-line';
+import { conceptDistanceOnAxis } from './concept-2-distance-on-axis';
 
 export const unitG5bNegatives2: Unit = {
   id: 'g5b-negatives2',
@@ -7,5 +8,6 @@ export const unitG5bNegatives2: Unit = {
   intro: '5上 学过正负数,5下 在数轴上挖得更深 — 距离(到 0 多远)、加减情境、更复杂的应用。',
   concepts: [
     conceptDeeperNumberLine,
+    conceptDistanceOnAxis,
   ],
 };
