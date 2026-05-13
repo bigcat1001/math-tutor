@@ -2,6 +2,7 @@ import type { Unit } from '../../lib/types';
 import { conceptRatioMeaning } from './concept-1';
 import { conceptRatioProportion } from './concept-2';
 import { conceptPercentMeaning } from './concept-3';
+import { conceptPercentApplications } from './concept-4';
 
 export const unitG6bRatio: Unit = {
   id: 'unit-g6b-ratio',
@@ -13,5 +14,6 @@ export const unitG6bRatio: Unit = {
     conceptRatioMeaning,
     conceptRatioProportion,
     conceptPercentMeaning,
+    conceptPercentApplications,
   ],
 };
