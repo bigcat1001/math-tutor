@@ -1,0 +1,68 @@
+import type { Concept } from '../../lib/types';
+
+export const conceptAreaUnits: Concept = {
+  id: 'area-units',
+  title: '面积单位换算',
+  goal: '记住:**1 m² = 10 000 cm²**(不是 100!),**1 公顷 = 10 000 m²**,**1 km² = 100 公顷**;核心直觉:**边长 ×10,面积 ×100**(二维)。',
+  scenario: {
+    text:
+      '奶奶问你:"上海人均住房 30 平方米,合多少平方厘米?"\n' +
+      '你脱口而出:"30 × 100 = 3 000 cm²"——错!正确答案是 300 000 cm²。差了 100 倍!\n' +
+      '这是为什么?长度单位 1 m = 100 cm,但**面积**单位 1 m² ≠ 100 cm²。今天搞清楚这个坑。',
+  },
+  explain: [
+    { type: 'p', text: '长度单位换算:1 m = 100 cm,这是**一维**的(线一条);1 km = 1 000 m;1 m = 10 dm。' },
+    { type: 'callout', text: '面积单位换算是**二维**的!1 m² ≠ 100 cm²,而是 **10 000 cm²**。为什么?\n因为 1 m² = 1 m × 1 m = 100 cm × 100 cm = **10 000 cm²**。边长是 100 倍,面积是 100 × 100 = 10 000 倍。' },
+    { type: 'p', text: '记法:**边长换算 ×100,面积换算就 ×100 × 100 = ×10 000**。\n类似地:1 公顷 = 1 个边长 100 m 的正方形的面积 = 10 000 m²;1 km² = 1 个边长 1000 m 的正方形 = 1 000 000 m² = 100 公顷。' },
+    { type: 'table',
+      headers: ['面积单位', '是多少 m²', '常用在哪儿'],
+      rows: [
+        ['1 cm²',  '0.0001 m²', '田字格本封面、邮票'],
+        ['1 dm²',  '0.01 m²',   '一张报纸大小'],
+        ['1 m²',   '1 m²',      '一平米地板'],
+        ['1 公顷',  '10 000 m²', '操场、小区绿地'],
+        ['1 km²',  '1 000 000 m²', '上海某街道、行政区面积'],
+      ] },
+  ],
+  demo: {
+    intro: '看下面这个大方格 — 1 m × 1 m = 1 m²。点"放大看里面",看清它实际上被切成了多少个 1 cm² 的小格。',
+    widget: { kind: 'areaUnitGrid', bigSide: 1, bigUnit: 'm', bigAreaLabel: '1 m² (1m × 1m)', smallSide: 100, smallUnit: 'cm', smallAreaLabel: '10 000 cm² (100 × 100 个 1 cm²)', gridLinesPerSide: 10 },
+  },
+  exercises: [
+    { id: 'q1', level: 'base', kind: 'fill',
+      stem: '1 m² = ＿＿ cm²',
+      answer: '10000',
+      explain: '1 m × 1 m = 100 cm × 100 cm = 10 000 cm²。注意是 10 000,不是 100。' },
+    { id: 'q2', level: 'base', kind: 'truefalse',
+      stem: '"1 m² = 100 cm²。"对还是错?',
+      answer: false,
+      explain: '错!这是最常见的错。\n1 m² = 10 000 cm²。因为边长 ×100,面积要 ×100×100 = ×10 000。' },
+    { id: 'q3', level: 'base', kind: 'fill',
+      stem: '1 公顷 = ＿＿ m²',
+      answer: '10000',
+      explain: '1 公顷 = 1 个 100m × 100m 的正方形 = 100 × 100 = 10 000 m²。' },
+    { id: 'q4', level: 'base', kind: 'fill',
+      stem: '50 000 cm² = ＿＿ m²',
+      answer: '5',
+      explain: '50 000 ÷ 10 000 = 5 m²(因为 1 m² = 10 000 cm²,所以从 cm² 到 m² 要 ÷ 10 000)。' },
+    { id: 'q5', level: 'base', kind: 'choice',
+      stem: '一块操场约 1 公顷,合多少平方米?',
+      options: ['100', '1 000', '10 000', '100 000'],
+      answerIndex: 2,
+      explain: '1 公顷 = 10 000 m²。一块 100m × 100m 的方形地块。' },
+    { id: 'q6', level: 'base', kind: 'fill',
+      stem: '一个客厅 24 m²,合 ＿＿ cm²',
+      answer: '240000',
+      explain: '24 m² × 10 000 = 240 000 cm²。每个 m² 都是 10 000 cm²。' },
+    { id: 'q7', level: 'plus', kind: 'choice',
+      stem: '把 3 m² 换算成 cm²。',
+      options: ['300', '3 000', '30 000', '30 000(错填) / 应是 ___ '],
+      answerIndex: 2,
+      explain: '陷阱:别只 ×100!\n3 m² = 3 × 10 000 = 30 000 cm²。\n常见错:把边长换算的 ×100 套到面积上,得 3 × 100 = 300 cm² — 错!' },
+    { id: 'q8', level: 'plus', kind: 'fill',
+      stem: '上海某菜地 长 50 m、宽 20 m,合多少公顷?(填到小数点后一位)',
+      answer: '0.1',
+      explain: '先算面积:50 × 20 = 1 000 m²。\n再换公顷:1 公顷 = 10 000 m²,所以 1 000 m² = 1 000 ÷ 10 000 = 0.1 公顷。' },
+  ],
+  reflectPrompt: '今天最重要的一点是什么?说说看:为什么 1 m² ≠ 100 cm²?边长是 100 倍,面积为什么是 10 000 倍?',
+};
