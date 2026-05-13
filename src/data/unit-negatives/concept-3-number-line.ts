@@ -15,12 +15,32 @@ export const conceptNumberLine: Concept = {
       text: '一条直线，要变成"数轴"，得讲清楚三件事：① **原点**——0 在哪儿（通常画个 0 标在那）；② **正方向**——一般规定向右是正方向，画个箭头；③ **单位长度**——一格代表多大（比如一格 = 1）。三样齐了，这条线就是数轴。',
     },
     {
+      type: 'numberLineMini',
+      min: -3, max: 3,
+      marks: [{ value: 0, label: '原点' }],
+      connectors: [{ from: 0, to: 1, label: '一格 = 单位长度' }],
+      directionLabels: { right: '正方向 →' },
+    },
+    {
       type: 'p',
       text: '有了数轴，每个数都有自己的"座位"：0 坐在原点上；正数都坐在 0 的**右边**，越往右越大；负数都坐在 0 的**左边**，越往左越小。比如 3 在 0 右边第 3 格，－3 在 0 左边第 3 格——一左一右，正好对称。',
     },
     {
       type: 'callout',
       text: '你发现没有？－3 和 3，到 0 的"距离"是一样的（都是 3 格），只是方向相反。所以在数轴上找 －3：从 0 出发，往左数 3 格就到了。读数轴上的点也一样：看它在 0 的哪边（定正负），再数它离 0 几格（定大小）。',
+    },
+    {
+      type: 'numberLineMini',
+      min: -4, max: 4,
+      marks: [
+        { value: -3, tone: 'neg' },
+        { value:  0 },
+        { value:  3, tone: 'pos' },
+      ],
+      connectors: [
+        { from: 0, to: -3, label: '3 格' },
+        { from: 0, to:  3, label: '3 格' },
+      ],
     },
     {
       type: 'p',
