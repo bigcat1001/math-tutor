@@ -7,6 +7,8 @@ import { DecimalAreaMini } from './figures/DecimalAreaMini';
 import { EquationFlowMini } from './figures/EquationFlowMini';
 import { ProbabilityBagMini } from './figures/ProbabilityBagMini';
 import { FrequencyBarsMini } from './figures/FrequencyBarsMini';
+import { CubeStacking } from './figures/CubeStacking';
+import { UnitConversion3D } from './figures/UnitConversion3D';
 
 export function ExplainSection({ blocks }: { blocks: ExplainBlock[] }) {
   return (
@@ -41,6 +43,10 @@ export function ExplainSection({ blocks }: { blocks: ExplainBlock[] }) {
             return <ProbabilityBagMini key={i} title={b.title} balls={b.balls} targetLabel={b.targetLabel} fraction={b.fraction} />;
           case 'frequencyBarsMini':
             return <FrequencyBarsMini key={i} title={b.title} bars={b.bars} />;
+          case 'cubeStacking':
+            return <CubeStacking key={i} rows={b.rows} cols={b.cols} layers={b.layers} unit={b.unit} label={b.label} />;
+          case 'unitConversion3D':
+            return <UnitConversion3D key={i} bigSide={b.bigSide} bigUnit={b.bigUnit} smallSide={b.smallSide} smallUnit={b.smallUnit} label={b.label} />;
         }
       })}
     </section>

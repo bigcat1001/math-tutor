@@ -64,3 +64,13 @@ test('派发 frequencyBarsMini', () => {
   render(<ExplainSection blocks={[{ type: 'frequencyBarsMini', title: '频率', bars: [{ label: '10 次', value: 6, max: 10, color: 'var(--warn)' }] }]} />);
   expect(screen.getByTestId('figure-frequencyBarsMini')).toBeInTheDocument();
 });
+
+test('派发 cubeStacking', () => {
+  render(<ExplainSection blocks={[{ type: 'cubeStacking', rows: 2, cols: 2, layers: 2, unit: 'cm' }]} />);
+  expect(screen.getByTestId('figure-cubeStacking')).toBeInTheDocument();
+});
+
+test('派发 unitConversion3D', () => {
+  render(<ExplainSection blocks={[{ type: 'unitConversion3D', bigSide: 1, bigUnit: 'm', smallSide: 100, smallUnit: 'cm' }]} />);
+  expect(screen.getByTestId('figure-unitConversion3D')).toBeInTheDocument();
+});
