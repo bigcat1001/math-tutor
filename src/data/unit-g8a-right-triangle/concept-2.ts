@@ -1,0 +1,63 @@
+import type { Concept } from '../../lib/types';
+
+export const conceptRtAngleBisectorMedian: Concept = {
+  id: 'rt-angle-bisector-median',
+  title: '角平分线 + 直角三角形斜边中线 — 两件几何"瑞士军刀"',
+  goal: '掌握角平分线的两条性质(平分线上点到角两边等距,反向也成立);记住直角三角形斜边中线 = 半斜边。',
+  scenario: {
+    text: '七下学了"线段中垂线 — 到两端等距"。这节是它的"姐妹定理":**角的平分线 — 到角两边等距**。再加上一个直角三角形特有的小定理 — 斜边中线等于斜边的一半。这两个都是初二做几何题的高频工具。',
+  },
+  explain: [
+    { type: 'p', text: '**角的平分线** — 从角的顶点出发,把角分成两个相等部分的射线。' },
+    { type: 'callout', text: '**角平分线性质 1**:角平分线**上的点**,到角**两边**的距离**相等**。\n• ∠BAC 的平分线上一点 P → P 到 AB 的距离 = P 到 AC 的距离。\n• 注意"距离"指**垂直距离**!' },
+    { type: 'callout', text: '**角平分线性质 2(判定)**:到角两边距离相等的点,**在该角的平分线上**(性质 1 反过来)。\n• 两条性质合起来:**点在角平分线上 ⟺ 点到两边距离相等**。' },
+    { type: 'p', text: '**性质 1 的证明**(用全等):\n• P 在 ∠BAC 平分线上,作 PM ⊥ AB,PN ⊥ AC。\n• △APM 和 △APN 中:∠PAM = ∠PAN(平分)、∠AMP = ∠ANP = 90°(垂直)、AP = AP(公共)。\n• 由 **AAS** → △APM ≅ △APN。\n• ∴ PM = PN(对应边相等)。' },
+    { type: 'callout', text: '**性质 3 — 直角三角形斜边中线**:**直角三角形斜边上的中线 = 斜边的一半**。\n• △ABC 中 ∠C = 90°,AB 是斜边,D 是 AB 中点 → **CD = AB / 2**。\n• 这是初二几何里的"瑞士军刀" — 看到"直角三角形 + 斜边中点 + 求线段长" 立刻想到。' },
+    { type: 'p', text: '**判定也成立**:如果一个三角形的一条边上的中线 = 这条边的一半 → 这是个**直角三角形**(那条边是斜边)。' },
+    { type: 'table', headers: ['条件', '结论', '用哪条性质'], rows: [
+      ['P 在 ∠BAC 平分线上', 'P 到 AB = P 到 AC', '角平分线性质 1'],
+      ['P 到 ∠BAC 两边等距', 'P 在 ∠BAC 平分线上', '角平分线性质 2(判定)'],
+      ['∠C = 90°, D 是 AB 中点', 'CD = AB / 2', '直角三角形斜边中线'],
+      ['中线 = 该边一半', '这是直角三角形,该边是斜边', '斜边中线性质的逆'],
+    ] },
+  ],
+  demo: {
+    intro: '看直角三角形斜边中线如何 = 斜边一半:',
+    widget: {
+      kind: 'equationSteps',
+      steps: [
+        { equation: '△ABC 中 ∠C = 90°,AB = 10', note: '已知:直角三角形 + 斜边长' },
+        { equation: 'D 是 AB 中点,求 CD', note: '问 CD 的长度' },
+        { equation: '由直角三角形斜边中线性质', note: '套定理' },
+        { equation: 'CD = AB / 2 = 10 / 2 = 5', note: '直接得 5' },
+      ],
+    },
+  },
+  exercises: [
+    { id: 'q1', level: 'base', kind: 'fill', stem: '∠BAC 平分线上一点 P,P 到 AB 距离是 3 cm,那 P 到 AC 距离是?(填数字 cm)',
+      answer: '3',
+      explain: '角平分线性质 1:平分线上点到两边距离相等。所以 P 到 AC 也是 3 cm。' },
+    { id: 'q2', level: 'base', kind: 'choice', stem: '一个点 P 到 ∠BAC 两边距离相等,P 一定在哪儿?',
+      options: ['∠BAC 顶点 A', 'AB 中点', '∠BAC 的平分线上', '∠BAC 外'], answerIndex: 2,
+      explain: '角平分线性质 2(判定):到角两边距离相等的点,在该角的平分线上。' },
+    { id: 'q3', level: 'base', kind: 'fill', stem: '直角三角形斜边 = 12 cm,斜边中线长 = ?(填数字 cm)',
+      answer: '6',
+      explain: '直角三角形斜边中线 = 斜边一半 = 12 / 2 = 6 cm。' },
+    { id: 'q4', level: 'base', kind: 'fill', stem: '直角三角形斜边中线长 = 5 cm,斜边 = ?',
+      answer: '10',
+      explain: '反向用:中线 = 斜边一半 → 斜边 = 中线 × 2 = 5 × 2 = 10 cm。' },
+    { id: 'q5', level: 'base', kind: 'fill', stem: '△ABC 中 ∠C = 90°,M 是 AB 中点,AB = 8。CM = ?',
+      answer: '4',
+      explain: 'CM 是斜边 AB 上的中线,CM = AB / 2 = 8 / 2 = 4。' },
+    { id: 'q6', level: 'base', kind: 'choice', stem: '一个三角形,它一条边上的中线 = 这条边的一半。这是什么三角形?',
+      options: ['等腰三角形', '直角三角形', '等边三角形', '钝角三角形'], answerIndex: 1,
+      explain: '这是斜边中线性质的"反方向" — 中线 = 边的一半 → 这是直角三角形,这条边就是斜边(对面那个角是直角)。' },
+    { id: 'q7', level: 'plus', kind: 'fill', stem: '直角三角形 △ABC 中 ∠C = 90°,M 是 AB 中点。如果 CM = 6,那 AB = ?',
+      answer: '12',
+      explain: 'CM 是斜边 AB 的中线,CM = AB / 2 → AB = 2 × CM = 2 × 6 = 12。' },
+    { id: 'q8', level: 'plus', kind: 'truefalse', stem: '在 △ABC 中,OD 平分 ∠AOB,DE ⊥ OA 于 E,DF ⊥ OB 于 F。结论:DE = DF。',
+      answer: true,
+      explain: '对。D 在 ∠AOB 的平分线 OD 上,所以 D 到 OA 的距离 = D 到 OB 的距离,即 DE = DF。这是角平分线性质 1 的直接应用。' },
+  ],
+  reflectPrompt: '用自己的话告诉爸妈:直角三角形斜边中线为什么等于斜边的一半?(可以说"中点到三个顶点距离都相等"这种直观感受)',
+};
