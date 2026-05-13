@@ -19,6 +19,11 @@ import { unitG6bCircle } from './unit-g6b-circle';
 import { unitG6bStat } from './unit-g6b-stat';
 import { unitG6bCylCone } from './unit-g6b-cyl-cone';
 import { unitG6b2eqSystem } from './unit-g6b-2eq-system';
+import { unitG7aPolyAddSub } from './unit-g7a-poly-addsub';
+import { unitG7aPolyMultDiv } from './unit-g7a-poly-multdiv';
+import { unitG7aFactoring } from './unit-g7a-factoring';
+import { unitG7aFractions } from './unit-g7a-fractions';
+import { unitG7aTransform } from './unit-g7a-transform';
 
 export const course: Course = {
   id: 'huijiao-grade5-term1',
@@ -44,6 +49,11 @@ export const course: Course = {
     unitG6bStat,
     unitG6bCylCone,
     unitG6b2eqSystem,
+    unitG7aPolyAddSub,
+    unitG7aPolyMultDiv,
+    unitG7aFactoring,
+    unitG7aFractions,
+    unitG7aTransform,
   ],
 };
 
