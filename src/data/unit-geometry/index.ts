@@ -1,6 +1,7 @@
 import type { Unit } from '../../lib/types';
 import { conceptParallelogram } from './concept-1-parallelogram';
 import { conceptTriangle } from './concept-2-triangle';
+import { conceptTrapezoid } from './concept-3-trapezoid';
 
 export const unitGeometry: Unit = {
   id: 'geometry',
@@ -9,5 +10,6 @@ export const unitGeometry: Unit = {
   concepts: [
     conceptParallelogram,
     conceptTriangle,
+    conceptTrapezoid,
   ],
 };
