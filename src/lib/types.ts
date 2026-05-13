@@ -66,6 +66,9 @@ export type ExplainBlock =
       rows: string[];
       cols: string[];
       cells: string[][];
+    }
+  | { type: 'angleConditionMini';
+      pairs: { angle1: number; angle2: number; label: string }[];
     };
 
 // 交互演示组件的配置（判别联合，kind 决定用哪个组件）
@@ -224,6 +227,18 @@ export type WidgetSpec =
       mode: 'translation' | 'rotation' | 'axisSymmetry' | 'centerSymmetry';
       points: [number, number][];
       config: { dx?: number; dy?: number; angle?: number; axis?: 'x' | 'y' | 'line'; center?: [number, number] };
+    }
+  | { kind: 'inequalityNumberLine';
+      min: number; max: number;
+      conditions: { op: '>' | '<' | '>=' | '<='; value: number }[];
+    }
+  | { kind: 'parallelLineAngles';
+      angle: number;
+    }
+  | { kind: 'triangleCongruence';
+      mode: 'SSS' | 'SAS' | 'ASA' | 'AAS';
+      t1: [number, number][];
+      t2: [number, number][];
     };
 
 // 一道练习题
