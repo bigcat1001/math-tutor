@@ -19,3 +19,9 @@ test('渲染 shapeMorph', () => {
   render(<Widget spec={spec} />);
   expect(screen.getByTestId('shape-morph')).toBeInTheDocument();
 });
+
+test('渲染 areaUnitGrid', () => {
+  const spec: WidgetSpec = { kind: 'areaUnitGrid', bigSide: 1, bigUnit: 'm', bigAreaLabel: '1 m²', smallSide: 100, smallUnit: 'cm', smallAreaLabel: '10000 cm²', gridLinesPerSide: 10 };
+  render(<Widget spec={spec} />);
+  expect(screen.getByTestId('area-unit-grid')).toBeInTheDocument();
+});

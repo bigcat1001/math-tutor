@@ -5,6 +5,7 @@ import { ElevatorFloors } from './ElevatorFloors';
 import { NumberLine } from './NumberLine';
 import { ScenarioCards } from './ScenarioCards';
 import { ShapeMorph } from './ShapeMorph';
+import { AreaUnitGrid } from './AreaUnitGrid';
 
 export function Widget({ spec }: { spec: WidgetSpec }) {
   switch (spec.kind) {
@@ -20,6 +21,8 @@ export function Widget({ spec }: { spec: WidgetSpec }) {
       return <ScenarioCards {...spec} />;
     case 'shapeMorph':
       return <ShapeMorph {...spec} />;
+    case 'areaUnitGrid':
+      return <AreaUnitGrid {...spec} />;
     default:
       return <div className="widget widget-error">（这个互动暂时还没做好）</div>;
   }
