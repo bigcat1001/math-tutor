@@ -7,9 +7,22 @@ test('默认显示单元第一个概念', () => {
   expect(screen.getByRole('heading', { name: '为什么要有负数' })).toBeInTheDocument();
 });
 
-test('点侧栏切换概念后，概念页跟着换', async () => {
+test('侧栏列出全部 5 个概念，点"下一个"切到概念 2', async () => {
   render(<App />);
-  // 概念 1 的"下一个"会切到概念 2；M1 阶段单元里只有概念 1，所以这里改成断言侧栏里至少能点回自己、页面不崩
-  await userEvent.click(screen.getByRole('button', { name: /为什么要有负数/ }));
-  expect(screen.getByRole('heading', { name: '为什么要有负数' })).toBeInTheDocument();
+
+  // 侧栏里应该有全部 5 个概念的按钮
+  const expectedTitles = [
+    '为什么要有负数',
+    '正负数的读写',
+    '数轴上的正负数',
+    '比较大小',
+    '用正负数表示生活中的量',
+  ];
+  for (const title of expectedTitles) {
+    expect(screen.getByRole('button', { name: new RegExp(title) })).toBeInTheDocument();
+  }
+
+  // 点"下一个 →"切到概念 2
+  await userEvent.click(screen.getByRole('button', { name: /下一个/ }));
+  expect(screen.getByRole('heading', { name: '正负数的读写' })).toBeInTheDocument();
 });
