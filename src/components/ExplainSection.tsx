@@ -13,6 +13,8 @@ import { JourneyAnimator } from '../widgets/JourneyAnimator';
 import { Cuboid3D } from '../widgets/Cuboid3D';
 import { SignedJumpMini } from './figures/SignedJumpMini';
 import { AlgebraTreeMini } from './figures/AlgebraTreeMini';
+import { PercentBar } from './figures/PercentBar';
+import { CircleMini } from './figures/CircleMini';
 
 export function ExplainSection({ blocks }: { blocks: ExplainBlock[] }) {
   return (
@@ -59,6 +61,10 @@ export function ExplainSection({ blocks }: { blocks: ExplainBlock[] }) {
             return <SignedJumpMini key={i} min={b.min} max={b.max} start={b.start} delta={b.delta} label={b.label} />;
           case 'algebraTreeMini':
             return <AlgebraTreeMini key={i} expression={b.expression} varName={b.varName} varValue={b.varValue} result={b.result} />;
+          case 'percentBar':
+            return <PercentBar key={i} total={b.total} parts={b.parts} />;
+          case 'circleMini':
+            return <CircleMini key={i} radius={b.radius} showDiameter={b.showDiameter} showCircumference={b.showCircumference} centerLabel={b.centerLabel} />;
         }
       })}
     </section>
