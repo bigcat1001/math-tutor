@@ -1,6 +1,7 @@
 import type { Unit } from '../../lib/types';
 import { conceptAlgebraLetters } from './concept-1';
 import { conceptAlgebraEval } from './concept-2';
+import { conceptAlgebraMonomials } from './concept-3';
 
 export const unitG6aAlgebraExprs: Unit = {
   id: 'unit-g6a-algebra-exprs',
@@ -9,5 +10,6 @@ export const unitG6aAlgebraExprs: Unit = {
   concepts: [
     conceptAlgebraLetters,
     conceptAlgebraEval,
+    conceptAlgebraMonomials,
   ],
 };
