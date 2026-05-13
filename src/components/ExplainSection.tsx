@@ -16,6 +16,7 @@ import { AlgebraTreeMini } from './figures/AlgebraTreeMini';
 import { PercentBar } from './figures/PercentBar';
 import { CircleMini } from './figures/CircleMini';
 import { TermGrid } from './figures/TermGrid';
+import { AngleConditionMini } from './figures/AngleConditionMini';
 
 export function ExplainSection({ blocks }: { blocks: ExplainBlock[] }) {
   return (
@@ -68,6 +69,8 @@ export function ExplainSection({ blocks }: { blocks: ExplainBlock[] }) {
             return <CircleMini key={i} radius={b.radius} showDiameter={b.showDiameter} showCircumference={b.showCircumference} centerLabel={b.centerLabel} />;
           case 'termGrid':
             return <TermGrid key={i} rows={b.rows} cols={b.cols} cells={b.cells} />;
+          case 'angleConditionMini':
+            return <AngleConditionMini key={i} pairs={b.pairs} />;
         }
       })}
     </section>
