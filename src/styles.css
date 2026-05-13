@@ -108,7 +108,7 @@ input[type="text"], input[type="number"], textarea {
 .thermometer { display: flex; gap: 24px; align-items: stretch; }
 .thermometer .tube { position: relative; width: 46px; background: #eee; border-radius: 23px; border: 2px solid var(--line); cursor: ns-resize; touch-action: none; }
 .thermometer .mercury { position: absolute; left: 0; right: 0; bottom: 0; background: var(--warn); border-radius: 0 0 21px 21px; }
-.thermometer .scale { display: flex; flex-direction: column; justify-content: space-between; font-size: 14px; color: var(--muted); }
+.thermometer .scale { font-size: 14px; color: var(--muted); width: 40px; text-align: right; flex-shrink: 0; }
 .thermometer .readout { font-size: 24px; font-weight: 700; align-self: center; }
 .thermometer .markers { display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
 .thermometer .markers li { list-style: none; }

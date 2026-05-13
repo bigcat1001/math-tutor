@@ -28,19 +28,45 @@ export function Thermometer({ min, max, start, markers = [] }: Props) {
 
   const fillPct = ((value - min) / (max - min)) * 100;
 
+  const tubeHeight = 220;
+  const scaleMarks = [max, ...(0 > min && 0 < max ? [0] : []), min];
+
   return (
     <div className="widget thermometer">
-      <div className="scale" aria-hidden>
-        <span>{max}℃</span><span>0℃</span><span>{min}℃</span>
+      <div className="scale" aria-hidden style={{ position: 'relative', height: tubeHeight }}>
+        {scaleMarks.map((v) => (
+          <span
+            key={v}
+            style={{
+              position: 'absolute',
+              bottom: `${((v - min) / (max - min)) * 100}%`,
+              transform: 'translateY(50%)',
+              whiteSpace: 'nowrap',
+              fontWeight: v === 0 ? 700 : undefined,
+            }}
+          >{v}℃</span>
+        ))}
       </div>
       <div
         className="tube"
         ref={tubeRef}
-        style={{ height: 220 }}
+        style={{ height: tubeHeight }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
       >
         <div className="mercury" style={{ height: `${fillPct}%` }} />
+        {0 > min && 0 < max && (
+          <div
+            style={{
+              position: 'absolute',
+              left: 0,
+              right: 0,
+              bottom: `${((0 - min) / (max - min)) * 100}%`,
+              borderTop: '1px dashed var(--muted)',
+              pointerEvents: 'none',
+            }}
+          />
+        )}
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
         <div className="readout" data-testid="thermo-readout">现在：{value}℃</div>
