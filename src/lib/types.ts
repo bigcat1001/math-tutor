@@ -48,6 +48,15 @@ export type WidgetSpec =
     }
   | { kind: 'equationSteps';
       steps: { equation: string; note?: string }[];
+    }
+  | { kind: 'decimalPointShifter';
+      initial: string;
+      ops: { label: string; type: 'mult10' | 'div10' | 'mult100' | 'div100' | 'reset' }[];
+    }
+  | { kind: 'longDivision';
+      dividend: number;
+      divisor: number;
+      maxDigits: number;
     };
 
 // 一道练习题
