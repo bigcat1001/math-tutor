@@ -7,6 +7,10 @@ export function normalizeNumberString(s: string): string {
   t = t.replace(FULLWIDTH_DIGITS, (c) => String(c.charCodeAt(0) - 0xff10));
   t = t.replace(/\s+/g, '');
   t = t.replace(/^\+/, '');   // 去掉一个前导加号（+8 == 8）
+  if (t.includes('.')) {
+    t = t.replace(/0+$/, '');  // strip trailing zeros after decimal point
+    t = t.replace(/\.$/, '');  // strip a trailing dot if no fractional digits remain
+  }
   return t;
 }
 

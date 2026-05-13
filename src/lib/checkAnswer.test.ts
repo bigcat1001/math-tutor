@@ -29,3 +29,21 @@ test('checkChoice / checkTrueFalse', () => {
   expect(checkTrueFalse(true, true)).toBe(true);
   expect(checkTrueFalse(false, true)).toBe(false);
 });
+
+test('normalizeNumberString strips trailing zeros after decimal point', () => {
+  expect(normalizeNumberString('0.20')).toBe('0.2');
+  expect(normalizeNumberString('0.200')).toBe('0.2');
+  expect(normalizeNumberString('1.500')).toBe('1.5');
+  expect(normalizeNumberString('1.0')).toBe('1');
+  expect(normalizeNumberString('10.0')).toBe('10');
+  expect(normalizeNumberString('10')).toBe('10');     // no decimal — leave alone
+  expect(normalizeNumberString('100')).toBe('100');   // integer zeros not trailing-after-decimal
+  expect(normalizeNumberString('-0.20')).toBe('-0.2');
+  expect(normalizeNumberString('0.0')).toBe('0');
+});
+
+test('checkFill treats 0.20 and 0.2 as equivalent', () => {
+  expect(checkFill('0.20', '0.2')).toBe(true);
+  expect(checkFill('0.2', '0.20')).toBe(true);
+  expect(checkFill('1.500', '1.5')).toBe(true);
+});
