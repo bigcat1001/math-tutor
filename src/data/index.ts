@@ -10,6 +10,10 @@ import { unitG5bEquationApps } from './unit-g5b-equation-apps';
 import { unitG5bVolume } from './unit-g5b-volume';
 import { unitG5bProblems } from './unit-g5b-problems';
 import { unitG5bReviewFinal } from './unit-g5b-review-final';
+import { unitG6aRationals } from './unit-g6a-rationals';
+import { unitG6aAlgebraExprs } from './unit-g6a-algebra-exprs';
+import { unitG6aLinearEquations } from './unit-g6a-linear-equations';
+import { unitG6aSegmentsAngles } from './unit-g6a-segments-angles';
 
 export const course: Course = {
   id: 'huijiao-grade5-term1',
@@ -26,6 +30,10 @@ export const course: Course = {
     unitG5bVolume,
     unitG5bProblems,
     unitG5bReviewFinal,
+    unitG6aRationals,
+    unitG6aAlgebraExprs,
+    unitG6aLinearEquations,
+    unitG6aSegmentsAngles,
   ],
 };
 
