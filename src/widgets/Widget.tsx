@@ -10,6 +10,7 @@ import { BalanceScale } from './BalanceScale';
 import { EquationSteps } from './EquationSteps';
 import { DecimalPointShifter } from './DecimalPointShifter';
 import { LongDivision } from './LongDivision';
+import { Spinner } from './Spinner';
 
 export function Widget({ spec }: { spec: WidgetSpec }) {
   switch (spec.kind) {
@@ -35,6 +36,8 @@ export function Widget({ spec }: { spec: WidgetSpec }) {
       return <DecimalPointShifter {...spec} />;
     case 'longDivision':
       return <LongDivision {...spec} />;
+    case 'spinner':
+      return <Spinner {...spec} />;
     default:
       return <div className="widget widget-error">（这个互动暂时还没做好）</div>;
   }

@@ -49,3 +49,9 @@ test('渲染 longDivision', () => {
   render(<Widget spec={spec} />);
   expect(screen.getByTestId('long-division')).toBeInTheDocument();
 });
+
+test('渲染 spinner', () => {
+  const spec: WidgetSpec = { kind: 'spinner', sectors: [{ label: '红', color: '#e00', weight: 1 }, { label: '蓝', color: '#00e', weight: 1 }] };
+  render(<Widget spec={spec} />);
+  expect(screen.getByTestId('spinner')).toBeInTheDocument();
+});
