@@ -1177,8 +1177,8 @@ const exercises: Exercise[] = [
 
 test('分成"基础"和"提高"两组', () => {
   render(<ExerciseSection conceptId="c" exercises={exercises} />);
-  expect(screen.getByText(/基础题/)).toBeInTheDocument();
-  expect(screen.getByText(/提高题/)).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: '基础题' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /提高题/ })).toBeInTheDocument();
   expect(screen.getByText('基础题一')).toBeInTheDocument();
   expect(screen.getByText('提高题一')).toBeInTheDocument();
 });
