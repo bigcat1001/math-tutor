@@ -1,5 +1,6 @@
 import type { Unit } from '../../lib/types';
 import { conceptRatioMeaning } from './concept-1';
+import { conceptRatioProportion } from './concept-2';
 
 export const unitG6bRatio: Unit = {
   id: 'unit-g6b-ratio',
@@ -9,5 +10,6 @@ export const unitG6bRatio: Unit = {
     '上海日常的"打几折""增长率""比例尺"都在这章。',
   concepts: [
     conceptRatioMeaning,
+    conceptRatioProportion,
   ],
 };
