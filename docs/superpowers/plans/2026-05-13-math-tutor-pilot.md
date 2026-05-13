@@ -736,7 +736,7 @@ Expected: FAIL（`MoneyLedger` 不存在）。
 import { useState } from 'react';
 import type { WidgetSpec } from '../lib/types';
 
-type Props = Extract<WidgetSpec, { kind: 'moneyLedger' }>;
+type Props = Omit<Extract<WidgetSpec, { kind: 'moneyLedger' }>, 'kind'>;
 
 export function MoneyLedger({ start, actions }: Props) {
   const [balance, setBalance] = useState(start);
@@ -1921,7 +1921,7 @@ Expected: FAIL（`Thermometer` 不存在）。
 import { useRef, useState } from 'react';
 import type { WidgetSpec } from '../lib/types';
 
-type Props = Extract<WidgetSpec, { kind: 'thermometer' }>;
+type Props = Omit<Extract<WidgetSpec, { kind: 'thermometer' }>, 'kind'>;
 
 function clamp(v: number, lo: number, hi: number) { return Math.max(lo, Math.min(hi, v)); }
 
@@ -2058,7 +2058,7 @@ Expected: FAIL（`ElevatorFloors` 不存在）。
 import { useState } from 'react';
 import type { WidgetSpec } from '../lib/types';
 
-type Props = Extract<WidgetSpec, { kind: 'elevatorFloors' }>;
+type Props = Omit<Extract<WidgetSpec, { kind: 'elevatorFloors' }>, 'kind'>;
 
 export function floorLabel(n: number): string {
   if (n < 0) return `B${-n}`;
@@ -2170,7 +2170,7 @@ Expected: FAIL（`NumberLine` 不存在）。
 import { useRef, useState } from 'react';
 import type { WidgetSpec } from '../lib/types';
 
-type Props = Extract<WidgetSpec, { kind: 'numberLine' }>;
+type Props = Omit<Extract<WidgetSpec, { kind: 'numberLine' }>, 'kind'>;
 
 function clamp(v: number, lo: number, hi: number) { return Math.max(lo, Math.min(hi, v)); }
 
@@ -2331,7 +2331,7 @@ Expected: FAIL（`ScenarioCards` 不存在）。
 import { useState } from 'react';
 import type { WidgetSpec } from '../lib/types';
 
-type Props = Extract<WidgetSpec, { kind: 'scenarioCards' }>;
+type Props = Omit<Extract<WidgetSpec, { kind: 'scenarioCards' }>, 'kind'>;
 type Phase = 'answering' | 'checked' | 'finished';
 
 export function ScenarioCards({ cards }: Props) {
