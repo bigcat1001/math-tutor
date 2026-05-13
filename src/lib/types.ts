@@ -38,6 +38,16 @@ export type WidgetSpec =
       smallUnit: string;      // 小格单位,如 'cm'
       smallAreaLabel: string; // '10 000 cm² (100 × 100 个 1 cm²)'
       gridLinesPerSide: number; // 渲染用 grid 线条数,通常 10(不渲染 100 线,密度太高)
+    }
+  | { kind: 'balanceScale';
+      initialLeftXs: number;    // 左边 x 块数量(每个代表 1 个 x)
+      initialLeftNum: number;   // 左边数字部分
+      initialRightXs: number;
+      initialRightNum: number;
+      ops: { label: string; type: 'add' | 'subtract'; value: number }[];
+    }
+  | { kind: 'equationSteps';
+      steps: { equation: string; note?: string }[];
     };
 
 // 一道练习题
