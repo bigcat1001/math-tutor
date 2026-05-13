@@ -30,6 +30,9 @@ import { AnglePlay } from './AnglePlay';
 import { PolynomialMultiplier } from './PolynomialMultiplier';
 import { FactoringTree } from './FactoringTree';
 import { TransformVisualizer } from './TransformVisualizer';
+import { InequalityNumberLine } from './InequalityNumberLine';
+import { ParallelLineAngles } from './ParallelLineAngles';
+import { TriangleCongruence } from './TriangleCongruence';
 
 export function Widget({ spec }: { spec: WidgetSpec }) {
   switch (spec.kind) {
@@ -95,6 +98,12 @@ export function Widget({ spec }: { spec: WidgetSpec }) {
       return <FactoringTree {...spec} />;
     case 'transformVisualizer':
       return <TransformVisualizer {...spec} />;
+    case 'inequalityNumberLine':
+      return <InequalityNumberLine {...spec} />;
+    case 'parallelLineAngles':
+      return <ParallelLineAngles {...spec} />;
+    case 'triangleCongruence':
+      return <TriangleCongruence {...spec} />;
     default:
       return <div className="widget widget-error">（这个互动暂时还没做好）</div>;
   }
