@@ -13,6 +13,7 @@ import { LongDivision } from './LongDivision';
 import { Spinner } from './Spinner';
 import { DiceRoller } from './DiceRoller';
 import { Cuboid3D } from './Cuboid3D';
+import { BoxNet } from './BoxNet';
 
 export function Widget({ spec }: { spec: WidgetSpec }) {
   switch (spec.kind) {
@@ -44,6 +45,8 @@ export function Widget({ spec }: { spec: WidgetSpec }) {
       return <DiceRoller {...spec} />;
     case 'cuboid3D':
       return <Cuboid3D {...spec} />;
+    case 'boxNet':
+      return <BoxNet {...spec} />;
     default:
       return <div className="widget widget-error">（这个互动暂时还没做好）</div>;
   }

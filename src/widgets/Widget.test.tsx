@@ -67,3 +67,9 @@ test('渲染 cuboid3D', () => {
   render(<Widget spec={spec} />);
   expect(screen.getByTestId('cuboid3d')).toBeInTheDocument();
 });
+
+test('渲染 boxNet', () => {
+  const spec: WidgetSpec = { kind: 'boxNet', length: 4, width: 3, height: 2, unit: 'cm' };
+  render(<Widget spec={spec} />);
+  expect(screen.getByTestId('box-net')).toBeInTheDocument();
+});
