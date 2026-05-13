@@ -11,6 +11,12 @@ export const conceptWhyNegatives: Concept = {
   },
   explain: [
     { type: 'p', text: '生活里有很多"成对出现、意思正好相反"的量。比如：往银行存钱 ↔ 取钱；电梯上升 ↔ 下降；今天比昨天暖 ↔ 比昨天冷；地铁卡充值 ↔ 刷卡扣钱。它们都是"同一件事的两个相反方向"。' },
+    {
+      type: 'directionPair',
+      centerLabel: '原来的钱(0)',
+      left:  { arrowText: '← 出', label: '取出 / 花掉',  tone: 'neg' },
+      right: { arrowText: '进 →', label: '存入 / 进账',  tone: 'pos' },
+    },
     { type: 'table', headers: ['这是什么', '一个方向', '相反的方向'], rows: [
       ['钱', '收入（进）', '支出（出）'],
       ['楼层', '地面以上', '地面以下'],
