@@ -364,7 +364,7 @@ export type ExplainBlock =
 // 交互演示组件的配置（判别联合，kind 决定用哪个组件）
 export type WidgetSpec =
   | { kind: 'moneyLedger'; start: number; actions: { label: string; delta: number }[] }
-  | { kind: 'thermometer'; min: number; max: number; start: number; markers?: { value: number; label: string }[] }
+  | { kind: 'thermometer'; min: number; max: number; start: number; markers?: ReadonlyArray<{ readonly value: number; readonly label: string }> }
   | { kind: 'elevatorFloors'; minFloor: number; maxFloor: number; start: number }
   | { kind: 'numberLine'; min: number; max: number; step: number; target?: number }
   | { kind: 'scenarioCards'; cards: { prompt: string; sign: '+' | '-'; value: number; unit: string }[] };
