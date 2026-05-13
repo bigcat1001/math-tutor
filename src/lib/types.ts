@@ -24,6 +24,14 @@ export type ExplainBlock =
       bigSide: number; bigUnit: string;
       smallSide: number; smallUnit: string;
       label?: string;
+    }
+  | { type: 'journeyAnimator';
+      mode: 'meeting' | 'chasing' | 'oneWay';
+      carA: { name: string; startX: number; speed: number; direction: 1 | -1 };
+      carB?: { name: string; startX: number; speed: number; direction: 1 | -1 };
+      durationSec: number;
+      trackLength: number;
+      unit?: string;
     };
 
 // 交互演示组件的配置（判别联合，kind 决定用哪个组件）

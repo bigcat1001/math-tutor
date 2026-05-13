@@ -9,6 +9,7 @@ import { ProbabilityBagMini } from './figures/ProbabilityBagMini';
 import { FrequencyBarsMini } from './figures/FrequencyBarsMini';
 import { CubeStacking } from './figures/CubeStacking';
 import { UnitConversion3D } from './figures/UnitConversion3D';
+import { JourneyAnimator } from '../widgets/JourneyAnimator';
 
 export function ExplainSection({ blocks }: { blocks: ExplainBlock[] }) {
   return (
@@ -47,6 +48,8 @@ export function ExplainSection({ blocks }: { blocks: ExplainBlock[] }) {
             return <CubeStacking key={i} rows={b.rows} cols={b.cols} layers={b.layers} unit={b.unit} label={b.label} />;
           case 'unitConversion3D':
             return <UnitConversion3D key={i} bigSide={b.bigSide} bigUnit={b.bigUnit} smallSide={b.smallSide} smallUnit={b.smallUnit} label={b.label} />;
+          case 'journeyAnimator':
+            return <JourneyAnimator key={i} mode={b.mode} carA={b.carA} carB={b.carB} durationSec={b.durationSec} trackLength={b.trackLength} unit={b.unit} />;
         }
       })}
     </section>
