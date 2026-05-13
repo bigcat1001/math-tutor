@@ -57,7 +57,7 @@ export function NumberLine({ min, max, step, target }: Props) {
         {target !== undefined && (
           <text x={toX(target)} y={Y - 14} textAnchor="middle" fontSize="13" fill="#2f7d4f">目标:{target}</text>
         )}
-        <circle className="nl-point" cx={toX(value)} cy={Y} r={9} />
+        <circle className="nl-point" cx={toX(value)} cy={Y} r={9} style={{ transition: 'cx 200ms ease-out' }} />
       </svg>
       <div className="readout" data-testid="nl-readout">这个点现在停在：{value}</div>
       <div style={{ display: 'flex', gap: 8, justifyContent: 'center', marginTop: 8 }}>

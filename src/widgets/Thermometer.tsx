@@ -54,7 +54,7 @@ export function Thermometer({ min, max, start, markers = [] }: Props) {
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
       >
-        <div className="mercury" style={{ height: `${fillPct}%` }} />
+        <div className="mercury" style={{ height: `${fillPct}%`, transition: 'height 300ms ease-out' }} />
         {0 > min && 0 < max && (
           <div
             style={{
