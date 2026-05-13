@@ -2,7 +2,8 @@ import type { WidgetSpec } from '../lib/types';
 import { MoneyLedger } from './MoneyLedger';
 import { Thermometer } from './Thermometer';
 import { ElevatorFloors } from './ElevatorFloors';
-// M2 会在这里继续 import NumberLine / ScenarioCards
+import { NumberLine } from './NumberLine';
+// M2 会在这里继续 import ScenarioCards
 
 export function Widget({ spec }: { spec: WidgetSpec }) {
   switch (spec.kind) {
@@ -12,6 +13,8 @@ export function Widget({ spec }: { spec: WidgetSpec }) {
       return <Thermometer {...spec} />;
     case 'elevatorFloors':
       return <ElevatorFloors {...spec} />;
+    case 'numberLine':
+      return <NumberLine {...spec} />;
     default:
       return <div className="widget widget-error">（这个互动暂时还没做好）</div>;
   }
