@@ -12,6 +12,7 @@ import { UnitConversion3D } from './figures/UnitConversion3D';
 import { JourneyAnimator } from '../widgets/JourneyAnimator';
 import { Cuboid3D } from '../widgets/Cuboid3D';
 import { SignedJumpMini } from './figures/SignedJumpMini';
+import { AlgebraTreeMini } from './figures/AlgebraTreeMini';
 
 export function ExplainSection({ blocks }: { blocks: ExplainBlock[] }) {
   return (
@@ -56,6 +57,8 @@ export function ExplainSection({ blocks }: { blocks: ExplainBlock[] }) {
             return <JourneyAnimator key={i} mode={b.mode} carA={b.carA} carB={b.carB} durationSec={b.durationSec} trackLength={b.trackLength} unit={b.unit} />;
           case 'signedJumpMini':
             return <SignedJumpMini key={i} min={b.min} max={b.max} start={b.start} delta={b.delta} label={b.label} />;
+          case 'algebraTreeMini':
+            return <AlgebraTreeMini key={i} expression={b.expression} varName={b.varName} varValue={b.varValue} result={b.result} />;
         }
       })}
     </section>
