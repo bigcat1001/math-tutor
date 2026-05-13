@@ -25,3 +25,9 @@ test('渲染 areaUnitGrid', () => {
   render(<Widget spec={spec} />);
   expect(screen.getByTestId('area-unit-grid')).toBeInTheDocument();
 });
+
+test('渲染 balanceScale', () => {
+  const spec: WidgetSpec = { kind: 'balanceScale', initialLeftXs: 1, initialLeftNum: 5, initialRightXs: 0, initialRightNum: 12, ops: [{ label: '同减 5', type: 'subtract', value: 5 }] };
+  render(<Widget spec={spec} />);
+  expect(screen.getByTestId('balance-scale')).toBeInTheDocument();
+});
