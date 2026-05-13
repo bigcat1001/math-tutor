@@ -28,6 +28,10 @@ import { unitG7bInequalities } from './unit-g7b-inequalities';
 import { unitG7bParallel } from './unit-g7b-parallel';
 import { unitG7bTriangles } from './unit-g7b-triangles';
 import { unitG7bIsoceles } from './unit-g7b-isoceles';
+import { unitG8aRealNumbers } from './unit-g8a-real-numbers';
+import { unitG8aRadicals } from './unit-g8a-radicals';
+import { unitG8aQuadratic } from './unit-g8a-quadratic';
+import { unitG8aRightTriangle } from './unit-g8a-right-triangle';
 
 export const course: Course = {
   id: 'huijiao-grade5-term1',
@@ -62,6 +66,10 @@ export const course: Course = {
     unitG7bParallel,
     unitG7bTriangles,
     unitG7bIsoceles,
+    unitG8aRealNumbers,
+    unitG8aRadicals,
+    unitG8aQuadratic,
+    unitG8aRightTriangle,
   ],
 };
 

@@ -60,7 +60,6 @@ export function RealNumberLine({ min, max, marks }: Props) {
                 fontSize={13}
                 fill={irrational ? '#c00' : '#333'}
                 fontFamily="serif"
-                title={irrational ? '无理数' : undefined}
               >
                 {m.label}
               </text>
