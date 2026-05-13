@@ -37,6 +37,20 @@ export type ExplainBlock =
       durationSec: number;
       trackLength: number;
       unit?: string;
+    }
+  | { type: 'signedJumpMini';
+      // 一个简化版数轴跳,只展示一步
+      min: number; max: number;
+      start: number;
+      delta: number;
+      label?: string;  // "+3"、"−5"
+    }
+  | { type: 'algebraTreeMini';
+      // 简化版表达式可视化,仅静态展示(可选 ▶ 高亮逐步)
+      expression: string;
+      varName: string;
+      varValue: number;
+      result: string;  // 最终值
     };
 
 // 交互演示组件的配置（判别联合，kind 决定用哪个组件）
@@ -119,6 +133,38 @@ export type WidgetSpec =
       bigSide: number; bigUnit: string;
       smallSide: number; smallUnit: string;
       label?: string;
+    }
+  | { kind: 'signedAddition';
+      // 数轴范围
+      min: number; max: number;
+      // 第一个加数(起点)
+      a: number;
+      // 第二个加数(可正可负,带方向箭头跳)
+      b: number;
+      labelA?: string;   // 比如 "起点 +3"
+      labelB?: string;   // 比如 "再 −5"
+    }
+  | { kind: 'algebraTree';
+      // 表达式字符串(展示用),如 "3a + 5"
+      expression: string;
+      // 变量名 → 替换值(用户可调),如 { a: 2 }
+      vars: { name: string; value: number; min: number; max: number }[];
+      // 计算过程拆解(逐步替换/计算)
+      steps: { highlight: string; result: string; note?: string }[];
+    }
+  | { kind: 'termCombiner';
+      // 表达式 token 列表;同 termKey 的会被合并
+      tokens: { display: string; coef: number; termKey: string; color: string }[];
+      // 期望结果(合并后) display
+      result: string;
+    }
+  | { kind: 'anglePlay';
+      // 起始角度
+      startAngle: number;
+      // 是否显示量角器刻度
+      showProtractor?: boolean;
+      // 关键角标注:90/180/360 出现时高亮
+      milestones?: number[];
     };
 
 // 一道练习题
