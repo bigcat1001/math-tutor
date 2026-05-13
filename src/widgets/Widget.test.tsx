@@ -37,3 +37,9 @@ test('渲染 equationSteps', () => {
   render(<Widget spec={spec} />);
   expect(screen.getByTestId('equation-steps')).toBeInTheDocument();
 });
+
+test('渲染 decimalPointShifter', () => {
+  const spec: WidgetSpec = { kind: 'decimalPointShifter', initial: '0.5', ops: [{ label: '×10', type: 'mult10' }] };
+  render(<Widget spec={spec} />);
+  expect(screen.getByTestId('decimal-shifter')).toBeInTheDocument();
+});

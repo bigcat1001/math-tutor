@@ -8,6 +8,7 @@ import { ShapeMorph } from './ShapeMorph';
 import { AreaUnitGrid } from './AreaUnitGrid';
 import { BalanceScale } from './BalanceScale';
 import { EquationSteps } from './EquationSteps';
+import { DecimalPointShifter } from './DecimalPointShifter';
 
 export function Widget({ spec }: { spec: WidgetSpec }) {
   switch (spec.kind) {
@@ -29,6 +30,8 @@ export function Widget({ spec }: { spec: WidgetSpec }) {
       return <BalanceScale {...spec} />;
     case 'equationSteps':
       return <EquationSteps {...spec} />;
+    case 'decimalPointShifter':
+      return <DecimalPointShifter {...spec} />;
     default:
       return <div className="widget widget-error">（这个互动暂时还没做好）</div>;
   }
