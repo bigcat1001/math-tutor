@@ -1,0 +1,15 @@
+import { render, screen } from '@testing-library/react';
+import { Widget } from './Widget';
+import type { WidgetSpec } from '../lib/types';
+
+test('渲染 moneyLedger', () => {
+  const spec: WidgetSpec = { kind: 'moneyLedger', start: 5, actions: [{ label: '＋10 红包', delta: 10 }] };
+  render(<Widget spec={spec} />);
+  expect(screen.getByTestId('balance')).toHaveTextContent('5');
+});
+
+test('未知 kind 显示兜底文案不崩溃', () => {
+  // @ts-expect-error 故意传一个还没实现的 kind
+  render(<Widget spec={{ kind: 'notYet' }} />);
+  expect(screen.getByText('（这个互动暂时还没做好）')).toBeInTheDocument();
+});
