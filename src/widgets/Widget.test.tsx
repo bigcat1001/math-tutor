@@ -55,3 +55,9 @@ test('渲染 spinner', () => {
   render(<Widget spec={spec} />);
   expect(screen.getByTestId('spinner')).toBeInTheDocument();
 });
+
+test('渲染 diceRoller', () => {
+  const spec: WidgetSpec = { kind: 'diceRoller', faces: 6 };
+  render(<Widget spec={spec} />);
+  expect(screen.getByTestId('dice-roller')).toBeInTheDocument();
+});

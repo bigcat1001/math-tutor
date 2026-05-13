@@ -11,6 +11,7 @@ import { EquationSteps } from './EquationSteps';
 import { DecimalPointShifter } from './DecimalPointShifter';
 import { LongDivision } from './LongDivision';
 import { Spinner } from './Spinner';
+import { DiceRoller } from './DiceRoller';
 
 export function Widget({ spec }: { spec: WidgetSpec }) {
   switch (spec.kind) {
@@ -38,6 +39,8 @@ export function Widget({ spec }: { spec: WidgetSpec }) {
       return <LongDivision {...spec} />;
     case 'spinner':
       return <Spinner {...spec} />;
+    case 'diceRoller':
+      return <DiceRoller {...spec} />;
     default:
       return <div className="widget widget-error">（这个互动暂时还没做好）</div>;
   }
