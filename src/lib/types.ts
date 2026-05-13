@@ -51,6 +51,16 @@ export type ExplainBlock =
       varName: string;
       varValue: number;
       result: string;  // 最终值
+    }
+  | { type: 'percentBar';
+      total: number;
+      parts: { label: string; value: number; color: string }[];
+    }
+  | { type: 'circleMini';
+      radius: number;
+      showDiameter?: boolean;
+      showCircumference?: boolean;
+      centerLabel?: string;
     };
 
 // 交互演示组件的配置（判别联合，kind 决定用哪个组件）
@@ -165,6 +175,35 @@ export type WidgetSpec =
       showProtractor?: boolean;
       // 关键角标注:90/180/360 出现时高亮
       milestones?: number[];
+    }
+  | { kind: 'circleAnimator';
+      radius: number;
+      slices?: number;
+      showRearrange?: boolean;
+    }
+  | { kind: 'sectorViewer';
+      radius: number;
+      startAngle: number;
+      showFormula?: boolean;
+    }
+  | { kind: 'cylinder3D';
+      radius: number; height: number;
+      unit?: string;
+      showFormula?: boolean;
+    }
+  | { kind: 'cylinderUnfold';
+      radius: number; height: number;
+      unit?: string;
+    }
+  | { kind: 'cone3D';
+      radius: number; height: number;
+      unit?: string;
+      showFormula?: boolean;
+    }
+  | { kind: 'systemEquationSolver';
+      equations: [string, string];
+      method: 'substitution' | 'elimination';
+      steps: { equation: string; note?: string }[];
     };
 
 // 一道练习题
