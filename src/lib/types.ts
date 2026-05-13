@@ -18,7 +18,27 @@ export type WidgetSpec =
   | { kind: 'thermometer'; min: number; max: number; start: number; markers?: ReadonlyArray<{ readonly value: number; readonly label: string }> }
   | { kind: 'elevatorFloors'; minFloor: number; maxFloor: number; start: number }
   | { kind: 'numberLine'; min: number; max: number; step: number; target?: number }
-  | { kind: 'scenarioCards'; cards: { prompt: string; sign: '+' | '-'; value: number; unit: string }[] };
+  | { kind: 'scenarioCards'; cards: { prompt: string; sign: '+' | '-'; value: number; unit: string }[] }
+  | { kind: 'shapeMorph';
+      mode: 'parallelogramToRect' | 'triangleDoubled' | 'trapezoidDoubled';
+      base: number;           // 底(SVG 单位)
+      height: number;         // 高
+      topBase?: number;       // 仅梯形:上底
+      slant?: number;         // 平行四边形/梯形的倾斜偏移
+      labelBase?: string;     // "底 = 5 cm"
+      labelHeight?: string;   // "高 = 3 cm"
+      labelTopBase?: string;  // "上底 = 4 cm"
+    }
+  | { kind: 'areaUnitGrid';
+      // 默认展示 1m × 1m → 100×100 cm 网格;参数化以便复用
+      bigSide: number;        // 大格边长(用户能读懂的值,如 1)
+      bigUnit: string;        // 大格单位,如 'm'
+      bigAreaLabel: string;   // 大格面积说明,如 '1 m² (1m × 1m)'
+      smallSide: number;      // 小格边长,如 100
+      smallUnit: string;      // 小格单位,如 'cm'
+      smallAreaLabel: string; // '10 000 cm² (100 × 100 个 1 cm²)'
+      gridLinesPerSide: number; // 渲染用 grid 线条数,通常 10(不渲染 100 线,密度太高)
+    };
 
 // 一道练习题
 export type ExerciseBase = {
