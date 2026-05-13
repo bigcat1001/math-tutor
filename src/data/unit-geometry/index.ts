@@ -3,6 +3,7 @@ import { conceptParallelogram } from './concept-1-parallelogram';
 import { conceptTriangle } from './concept-2-triangle';
 import { conceptTrapezoid } from './concept-3-trapezoid';
 import { conceptAreaUnits } from './concept-4-area-units';
+import { conceptAreaApply } from './concept-5-apply';
 
 export const unitGeometry: Unit = {
   id: 'geometry',
@@ -13,5 +14,6 @@ export const unitGeometry: Unit = {
     conceptTriangle,
     conceptTrapezoid,
     conceptAreaUnits,
+    conceptAreaApply,
   ],
 };
