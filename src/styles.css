@@ -1,0 +1,137 @@
+:root {
+  --bg: #fbfaf6;
+  --ink: #2b2b2b;
+  --muted: #6b6b6b;
+  --accent: #2f7d4f;        /* 正数·正确·绿 */
+  --accent-soft: #e3f1e8;
+  --warn: #c0392b;          /* 负数·错误·红 */
+  --warn-soft: #fbe6e3;
+  --line: #e2e0d8;
+  --card: #ffffff;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 19px;
+  line-height: 1.7;
+  color: var(--ink);
+  background: var(--bg);
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 10px;
+  padding: 10px 16px;
+  min-height: 44px;          /* 触摸友好 */
+}
+button:active { transform: translateY(1px); }
+input[type="text"], input[type="number"], textarea {
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+
+/* 整体布局 */
+.app { display: flex; flex-direction: column; min-height: 100vh; }
+.topbar { padding: 12px 20px; border-bottom: 1px solid var(--line); background: var(--card); }
+.app-body { display: flex; flex: 1; align-items: flex-start; }
+.sidebar { width: 240px; flex-shrink: 0; padding: 16px; border-right: 1px solid var(--line); position: sticky; top: 0; }
+.content { flex: 1; max-width: 760px; padding: 24px 28px 80px; margin: 0 auto; }
+@media (max-width: 720px) {
+  .app-body { flex-direction: column; }
+  .sidebar { width: 100%; position: static; border-right: none; border-bottom: 1px solid var(--line); }
+}
+
+/* 顶部进度条 */
+.progress-bar-wrap { display: flex; align-items: center; gap: 12px; }
+.progress-bar-track { flex: 1; height: 10px; background: var(--line); border-radius: 6px; overflow: hidden; }
+.progress-bar-fill { height: 100%; background: var(--accent); }
+
+/* 侧栏 */
+.sidebar h2 { font-size: 16px; color: var(--muted); margin: 0 0 8px; }
+.sidebar ul { list-style: none; padding: 0; margin: 0; }
+.sidebar li button {
+  display: flex; width: 100%; text-align: left; align-items: center; gap: 8px;
+  border: none; background: none; padding: 10px 8px; border-radius: 8px;
+}
+.sidebar li button:hover { background: var(--accent-soft); }
+.sidebar li.current button { background: var(--accent-soft); font-weight: 600; }
+.sidebar .check { color: var(--accent); }
+.sidebar .score { margin-left: auto; font-size: 14px; color: var(--muted); }
+
+/* 概念页各段 */
+.concept-title { font-size: 28px; margin: 0 0 4px; }
+.concept-goal { color: var(--muted); margin: 0 0 24px; }
+.section { margin: 28px 0; }
+.section h3 { font-size: 20px; border-left: 4px solid var(--accent); padding-left: 10px; }
+.scenario { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.callout { background: var(--accent-soft); border-radius: var(--radius); padding: 14px 18px; margin: 14px 0; }
+.explain table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+.explain th, .explain td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; }
+.explain th { background: var(--accent-soft); }
+
+/* 练习 */
+.exercise { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; margin: 14px 0; }
+.exercise .stem { font-weight: 600; }
+.exercise .options { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+.exercise .options button { text-align: left; }
+.exercise .options button.chosen { border-color: var(--accent); background: var(--accent-soft); }
+.exercise .feedback { margin-top: 10px; padding: 10px 14px; border-radius: 10px; }
+.exercise .feedback.right { background: var(--accent-soft); color: var(--accent); }
+.exercise .feedback.wrong { background: var(--warn-soft); color: var(--warn); }
+.exercise .why { color: var(--ink); margin-top: 6px; white-space: pre-line; }
+.exercise-group h4 { color: var(--muted); margin-top: 24px; }
+.exercise-score { color: var(--muted); }
+
+/* 小老师 */
+.reflection textarea { width: 100%; min-height: 90px; }
+
+/* 概念页导航 */
+.concept-nav { display: flex; justify-content: space-between; margin-top: 32px; }
+
+/* 通用 widget 容器 */
+.widget { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin: 12px 0; }
+.widget-error { color: var(--muted); font-style: italic; }
+
+/* MoneyLedger */
+.money-ledger .balance { font-size: 32px; font-weight: 700; color: var(--accent); }
+.money-ledger .balance.negative { color: var(--warn); }
+.money-ledger .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.money-ledger .actions .reset { margin-left: auto; }
+
+/* Thermometer */
+.thermometer { display: flex; gap: 24px; align-items: stretch; }
+.thermometer .tube { position: relative; width: 46px; background: #eee; border-radius: 23px; border: 2px solid var(--line); cursor: ns-resize; touch-action: none; }
+.thermometer .mercury { position: absolute; left: 0; right: 0; bottom: 0; background: var(--warn); border-radius: 0 0 21px 21px; }
+.thermometer .scale { display: flex; flex-direction: column; justify-content: space-between; font-size: 14px; color: var(--muted); }
+.thermometer .readout { font-size: 24px; font-weight: 700; align-self: center; }
+.thermometer .markers { display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.thermometer .markers li { list-style: none; }
+
+/* ElevatorFloors */
+.elevator { display: flex; gap: 20px; }
+.elevator .shaft { display: flex; flex-direction: column; gap: 4px; }
+.elevator .floor-btn { width: 90px; }
+.elevator .floor-btn.here { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+.elevator .floor-btn.underground { color: var(--warn); }
+.elevator .readout { align-self: center; font-size: 18px; }
+
+/* NumberLine */
+.number-line { text-align: center; touch-action: none; }
+.number-line svg { max-width: 100%; height: auto; }
+.number-line .nl-point { fill: var(--accent); cursor: grab; }
+.number-line .nl-point:active { cursor: grabbing; }
+.number-line .readout { font-size: 22px; font-weight: 700; margin-top: 8px; }
+.number-line .target-hit { color: var(--accent); }
+.number-line .target-miss { color: var(--muted); }
+
+/* ScenarioCards */
+.scenario-cards .card { font-size: 20px; }
+.scenario-cards .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0; }
+.scenario-cards .controls button.chosen { border-color: var(--accent); background: var(--accent-soft); }
+.scenario-cards .progress-dots { color: var(--muted); }
