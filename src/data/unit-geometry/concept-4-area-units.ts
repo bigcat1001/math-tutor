@@ -56,7 +56,7 @@ export const conceptAreaUnits: Concept = {
       explain: '24 m² × 10 000 = 240 000 cm²。每个 m² 都是 10 000 cm²。' },
     { id: 'q7', level: 'plus', kind: 'choice',
       stem: '把 3 m² 换算成 cm²。',
-      options: ['300', '3 000', '30 000', '30 000(错填) / 应是 ___ '],
+      options: ['300', '3 000', '30 000', '300 000'],
       answerIndex: 2,
       explain: '陷阱:别只 ×100!\n3 m² = 3 × 10 000 = 30 000 cm²。\n常见错:把边长换算的 ×100 套到面积上,得 3 × 100 = 300 cm² — 错!' },
     { id: 'q8', level: 'plus', kind: 'fill',
