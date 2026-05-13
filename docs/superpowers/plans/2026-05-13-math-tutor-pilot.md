@@ -2179,7 +2179,8 @@ export function pxToValue(clientX: number, x0: number, x1: number, min: number, 
   if (x1 === x0) return min;
   const ratio = clamp((clientX - x0) / (x1 - x0), 0, 1);
   const raw = min + ratio * (max - min);
-  const snapped = Math.round(raw / step) * step;
+  // 吸附到最近的刻度；正好落在两刻度中点时往下取（"round half down"），以匹配 nl-readout 测试
+  const snapped = Math.floor(raw / step + 0.5 - 1e-9) * step;
   return clamp(snapped, min, max);
 }
 
