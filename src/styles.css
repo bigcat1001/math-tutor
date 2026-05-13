@@ -144,3 +144,14 @@ input[type="text"], input[type="number"], textarea {
 .scenario-cards .card {
   animation: scenario-card-slide-in 260ms ease-out;
 }
+
+/* ElevatorFloors 电梯小车 */
+.elevator .shaft { position: relative; }
+.elevator .elevator-car {
+  position: absolute;
+  left: -28px;                /* 在按钮列左边 */
+  font-size: 22px;
+  line-height: 1;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
