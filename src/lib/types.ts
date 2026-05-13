@@ -15,6 +15,11 @@ export type ExplainBlock =
   | { type: 'equationFlowMini'; steps: { label: string; text: string }[] }
   | { type: 'probabilityBagMini'; title: string; balls: { label: string; color: string; count: number }[]; targetLabel: string; fraction: string }
   | { type: 'frequencyBarsMini'; title: string; bars: { label: string; value: number; max: number; color: string; note?: string }[] }
+  | { type: 'cuboid3D';
+      length: number; width: number; height: number;
+      unit?: string;
+      showFormula?: boolean;
+    }
   | { type: 'cubeStacking';
       rows: number; cols: number; layers: number;
       unit: string;
