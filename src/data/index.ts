@@ -24,6 +24,10 @@ import { unitG7aPolyMultDiv } from './unit-g7a-poly-multdiv';
 import { unitG7aFactoring } from './unit-g7a-factoring';
 import { unitG7aFractions } from './unit-g7a-fractions';
 import { unitG7aTransform } from './unit-g7a-transform';
+import { unitG7bInequalities } from './unit-g7b-inequalities';
+import { unitG7bParallel } from './unit-g7b-parallel';
+import { unitG7bTriangles } from './unit-g7b-triangles';
+import { unitG7bIsoceles } from './unit-g7b-isoceles';
 
 export const course: Course = {
   id: 'huijiao-grade5-term1',
@@ -54,6 +58,10 @@ export const course: Course = {
     unitG7aFactoring,
     unitG7aFractions,
     unitG7aTransform,
+    unitG7bInequalities,
+    unitG7bParallel,
+    unitG7bTriangles,
+    unitG7bIsoceles,
   ],
 };
 
