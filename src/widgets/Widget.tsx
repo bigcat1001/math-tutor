@@ -17,6 +17,10 @@ import { BoxNet } from './BoxNet';
 import { VolumeFill } from './VolumeFill';
 import { JourneyAnimator } from './JourneyAnimator';
 import { UnitConversion3D } from './UnitConversion3D';
+import { SignedAddition } from './SignedAddition';
+import { AlgebraTree } from './AlgebraTree';
+import { TermCombiner } from './TermCombiner';
+import { AnglePlay } from './AnglePlay';
 
 export function Widget({ spec }: { spec: WidgetSpec }) {
   switch (spec.kind) {
@@ -56,6 +60,14 @@ export function Widget({ spec }: { spec: WidgetSpec }) {
       return <JourneyAnimator {...spec} />;
     case 'unitConversion3D':
       return <UnitConversion3D {...spec} />;
+    case 'signedAddition':
+      return <SignedAddition {...spec} />;
+    case 'algebraTree':
+      return <AlgebraTree {...spec} />;
+    case 'termCombiner':
+      return <TermCombiner {...spec} />;
+    case 'anglePlay':
+      return <AnglePlay {...spec} />;
     default:
       return <div className="widget widget-error">（这个互动暂时还没做好）</div>;
   }
