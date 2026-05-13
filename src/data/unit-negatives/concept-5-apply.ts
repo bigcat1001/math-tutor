@@ -14,6 +14,14 @@ export const conceptApply: Concept = {
       text: '用正负数记一件事，分两步：**第一步，定方向**——题目里往往会说（或暗示）"把某一边当作正"；**第二步，看这件事在正方向还是反方向**，正方向就写正数，反方向就写负数。',
     },
     {
+      type: 'altitudeMini',
+      items: [
+        { value:  8848, label: '珠穆朗玛峰',  shape: 'peak'  },
+        { value:  -155, label: '吐鲁番盆地',  shape: 'basin' },
+      ],
+      seaLevelLabel: '海平面(0)',
+    },
+    {
       type: 'table',
       headers: ['情境', '常见的"正方向"约定', '于是这样记'],
       rows: [

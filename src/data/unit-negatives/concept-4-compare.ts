@@ -23,6 +23,15 @@ export const conceptCompare: Concept = {
       text: '最容易错的是两个负数比大小。在数轴上，－5 在 －3 的**左边**（离 0 更远那边），所以 **－5 比 －3 小**，也就是 －5 ＜ －3。规律：两个负数，前面的数字看着越大，这个数反而越小。就像 B5 层比 B3 层更"低"。',
     },
     {
+      type: 'numberLineMini',
+      min: -6, max: 0,
+      marks: [
+        { value: -5, tone: 'neg', label: '−5' },
+        { value: -3, tone: 'neg', label: '−3' },
+      ],
+      directionLabels: { left: '← 更小', right: '更大 →' },
+    },
+    {
       type: 'table',
       headers: ['比一比', '谁大', '一句话理由'],
       rows: [
