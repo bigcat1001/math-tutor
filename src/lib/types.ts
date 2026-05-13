@@ -239,6 +239,24 @@ export type WidgetSpec =
       mode: 'SSS' | 'SAS' | 'ASA' | 'AAS';
       t1: [number, number][];
       t2: [number, number][];
+    }
+  | { kind: 'realNumberLine';
+      min: number; max: number;
+      marks: { value: number; label: string; isIrrational?: boolean }[];
+    }
+  | { kind: 'radicalSimplifier';
+      original: string;
+      steps: { expression: string; note?: string }[];
+      result: string;
+    }
+  | { kind: 'quadraticSolver';
+      equation: string;
+      method: 'directSquareRoot' | 'completeSquare' | 'formula' | 'factoring';
+      steps: { equation: string; note?: string }[];
+      roots: string;
+    }
+  | { kind: 'pythagorasVisual';
+      a: number; b: number;
     };
 
 // 一道练习题
