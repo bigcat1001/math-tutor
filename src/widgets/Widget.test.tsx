@@ -79,3 +79,17 @@ test('渲染 volumeFill', () => {
   render(<Widget spec={spec} />);
   expect(screen.getByTestId('volume-fill')).toBeInTheDocument();
 });
+
+test('渲染 journeyAnimator', () => {
+  const spec: WidgetSpec = {
+    kind: 'journeyAnimator',
+    mode: 'meeting',
+    carA: { name: '小红', startX: 0, speed: 4, direction: 1 },
+    carB: { name: '小明', startX: 20, speed: 1, direction: -1 },
+    durationSec: 4,
+    trackLength: 24,
+    unit: '千米',
+  };
+  render(<Widget spec={spec} />);
+  expect(screen.getByTestId('journey-animator')).toBeInTheDocument();
+});
