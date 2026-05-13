@@ -33,6 +33,10 @@ import { TransformVisualizer } from './TransformVisualizer';
 import { InequalityNumberLine } from './InequalityNumberLine';
 import { ParallelLineAngles } from './ParallelLineAngles';
 import { TriangleCongruence } from './TriangleCongruence';
+import { RealNumberLine } from './RealNumberLine';
+import { RadicalSimplifier } from './RadicalSimplifier';
+import { QuadraticSolver } from './QuadraticSolver';
+import { PythagorasVisual } from './PythagorasVisual';
 
 export function Widget({ spec }: { spec: WidgetSpec }) {
   switch (spec.kind) {
@@ -104,6 +108,14 @@ export function Widget({ spec }: { spec: WidgetSpec }) {
       return <ParallelLineAngles {...spec} />;
     case 'triangleCongruence':
       return <TriangleCongruence {...spec} />;
+    case 'realNumberLine':
+      return <RealNumberLine {...spec} />;
+    case 'radicalSimplifier':
+      return <RadicalSimplifier {...spec} />;
+    case 'quadraticSolver':
+      return <QuadraticSolver {...spec} />;
+    case 'pythagorasVisual':
+      return <PythagorasVisual {...spec} />;
     default:
       return <div className="widget widget-error">（这个互动暂时还没做好）</div>;
   }
