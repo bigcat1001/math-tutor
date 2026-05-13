@@ -15,6 +15,7 @@ import { SignedJumpMini } from './figures/SignedJumpMini';
 import { AlgebraTreeMini } from './figures/AlgebraTreeMini';
 import { PercentBar } from './figures/PercentBar';
 import { CircleMini } from './figures/CircleMini';
+import { TermGrid } from './figures/TermGrid';
 
 export function ExplainSection({ blocks }: { blocks: ExplainBlock[] }) {
   return (
@@ -65,6 +66,8 @@ export function ExplainSection({ blocks }: { blocks: ExplainBlock[] }) {
             return <PercentBar key={i} total={b.total} parts={b.parts} />;
           case 'circleMini':
             return <CircleMini key={i} radius={b.radius} showDiameter={b.showDiameter} showCircumference={b.showCircumference} centerLabel={b.centerLabel} />;
+          case 'termGrid':
+            return <TermGrid key={i} rows={b.rows} cols={b.cols} cells={b.cells} />;
         }
       })}
     </section>
