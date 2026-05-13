@@ -2,7 +2,7 @@
 export type DirectionEnd = { arrowText?: string; label: string; tone: 'pos' | 'neg' | 'neutral' };
 export type NumberLineMark = { value: number; label?: string; tone?: 'pos' | 'neg' | 'neutral' };
 
-// 一个讲解块:普通段落 / 高亮提醒框 / 表格 / 4 种小插图
+// 一个讲解块:普通段落 / 高亮提醒框 / 表格 / 小插图
 export type ExplainBlock =
   | { type: 'p'; text: string }
   | { type: 'callout'; text: string }
@@ -10,7 +10,21 @@ export type ExplainBlock =
   | { type: 'directionPair'; centerLabel: string; left: DirectionEnd; right: DirectionEnd }
   | { type: 'thermometerMini'; min: number; max: number; aboveLabel?: string; belowLabel?: string; zeroNote?: string }
   | { type: 'numberLineMini'; min: number; max: number; step?: number; marks: NumberLineMark[]; connectors?: { from: number; to: number; label?: string }[]; directionLabels?: { left?: string; right?: string } }
-  | { type: 'altitudeMini'; items: { value: number; label: string; shape: 'peak' | 'basin' | 'flat' }[]; seaLevelLabel?: string };
+  | { type: 'altitudeMini'; items: { value: number; label: string; shape: 'peak' | 'basin' | 'flat' }[]; seaLevelLabel?: string }
+  | { type: 'decimalAreaMini'; columns: number; rows: number; xCount: number; yCount: number; xLabel: string; yLabel: string; resultLabel: string }
+  | { type: 'equationFlowMini'; steps: { label: string; text: string }[] }
+  | { type: 'probabilityBagMini'; title: string; balls: { label: string; color: string; count: number }[]; targetLabel: string; fraction: string }
+  | { type: 'frequencyBarsMini'; title: string; bars: { label: string; value: number; max: number; color: string; note?: string }[] }
+  | { type: 'cubeStacking';
+      rows: number; cols: number; layers: number;
+      unit: string;
+      label?: string;
+    }
+  | { type: 'unitConversion3D';
+      bigSide: number; bigUnit: string;
+      smallSide: number; smallUnit: string;
+      label?: string;
+    };
 
 // 交互演示组件的配置（判别联合，kind 决定用哪个组件）
 export type WidgetSpec =
@@ -64,6 +78,29 @@ export type WidgetSpec =
     }
   | { kind: 'diceRoller';
       faces: number;
+    }
+  | { kind: 'cuboid3D';
+      length: number; width: number; height: number;
+      unit?: string;
+      showUnitCubes?: boolean;
+      showFormula?: boolean;
+    }
+  | { kind: 'boxNet';
+      length: number; width: number; height: number;
+      unit?: string;
+    }
+  | { kind: 'volumeFill';
+      container: { length: number; width: number; height: number };
+      fillType: 'water' | 'cubes';
+      unit?: string;
+    }
+  | { kind: 'journeyAnimator';
+      mode: 'meeting' | 'chasing' | 'oneWay';
+      carA: { name: string; startX: number; speed: number; direction: 1 | -1 };
+      carB?: { name: string; startX: number; speed: number; direction: 1 | -1 };
+      durationSec: number;
+      trackLength: number;
+      unit?: string;
     };
 
 // 一道练习题
