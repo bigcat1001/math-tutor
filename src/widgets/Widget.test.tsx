@@ -61,3 +61,9 @@ test('渲染 diceRoller', () => {
   render(<Widget spec={spec} />);
   expect(screen.getByTestId('dice-roller')).toBeInTheDocument();
 });
+
+test('渲染 cuboid3D', () => {
+  const spec: WidgetSpec = { kind: 'cuboid3D', length: 4, width: 3, height: 2, unit: 'cm' };
+  render(<Widget spec={spec} />);
+  expect(screen.getByTestId('cuboid3d')).toBeInTheDocument();
+});
