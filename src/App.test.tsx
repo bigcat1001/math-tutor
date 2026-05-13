@@ -13,10 +13,10 @@ test('UnitTabs 列出所有单元', () => {
   expect(screen.getByRole('button', { name: /几何小实践/ })).toBeInTheDocument();
 });
 
-test('点击几何 tab 切到几何单元(此时单元为空 → 显示"开发中"提示)', async () => {
+test('点击几何 tab 切到几何单元(概念 1 — 平行四边形的面积)', async () => {
   render(<App />);
   await userEvent.click(screen.getByRole('button', { name: /几何小实践/ }));
-  expect(screen.getByText(/开发中|还没有内容/)).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: '平行四边形的面积' })).toBeInTheDocument();
 });
 
 test('点击侧栏概念条目切到该概念', async () => {
