@@ -31,3 +31,9 @@ test('渲染 balanceScale', () => {
   render(<Widget spec={spec} />);
   expect(screen.getByTestId('balance-scale')).toBeInTheDocument();
 });
+
+test('渲染 equationSteps', () => {
+  const spec: WidgetSpec = { kind: 'equationSteps', steps: [{ equation: 'x=5' }] };
+  render(<Widget spec={spec} />);
+  expect(screen.getByTestId('equation-steps')).toBeInTheDocument();
+});

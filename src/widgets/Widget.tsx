@@ -7,6 +7,7 @@ import { ScenarioCards } from './ScenarioCards';
 import { ShapeMorph } from './ShapeMorph';
 import { AreaUnitGrid } from './AreaUnitGrid';
 import { BalanceScale } from './BalanceScale';
+import { EquationSteps } from './EquationSteps';
 
 export function Widget({ spec }: { spec: WidgetSpec }) {
   switch (spec.kind) {
@@ -26,6 +27,8 @@ export function Widget({ spec }: { spec: WidgetSpec }) {
       return <AreaUnitGrid {...spec} />;
     case 'balanceScale':
       return <BalanceScale {...spec} />;
+    case 'equationSteps':
+      return <EquationSteps {...spec} />;
     default:
       return <div className="widget widget-error">（这个互动暂时还没做好）</div>;
   }
