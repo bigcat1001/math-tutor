@@ -14,6 +14,11 @@ import { unitG6aRationals } from './unit-g6a-rationals';
 import { unitG6aAlgebraExprs } from './unit-g6a-algebra-exprs';
 import { unitG6aLinearEquations } from './unit-g6a-linear-equations';
 import { unitG6aSegmentsAngles } from './unit-g6a-segments-angles';
+import { unitG6bRatio } from './unit-g6b-ratio';
+import { unitG6bCircle } from './unit-g6b-circle';
+import { unitG6bStat } from './unit-g6b-stat';
+import { unitG6bCylCone } from './unit-g6b-cyl-cone';
+import { unitG6b2eqSystem } from './unit-g6b-2eq-system';
 
 export const course: Course = {
   id: 'huijiao-grade5-term1',
@@ -34,6 +39,11 @@ export const course: Course = {
     unitG6aAlgebraExprs,
     unitG6aLinearEquations,
     unitG6aSegmentsAngles,
+    unitG6bRatio,
+    unitG6bCircle,
+    unitG6bStat,
+    unitG6bCylCone,
+    unitG6b2eqSystem,
   ],
 };
 
