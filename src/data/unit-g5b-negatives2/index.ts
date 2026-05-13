@@ -1,6 +1,7 @@
 import type { Unit } from '../../lib/types';
 import { conceptDeeperNumberLine } from './concept-1-deeper-number-line';
 import { conceptDistanceOnAxis } from './concept-2-distance-on-axis';
+import { conceptAddSubNegatives } from './concept-3-add-sub-with-negatives';
 
 export const unitG5bNegatives2: Unit = {
   id: 'g5b-negatives2',
@@ -9,5 +10,6 @@ export const unitG5bNegatives2: Unit = {
   concepts: [
     conceptDeeperNumberLine,
     conceptDistanceOnAxis,
+    conceptAddSubNegatives,
   ],
 };
