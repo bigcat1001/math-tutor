@@ -10,12 +10,12 @@ test('默认显示第一个单元的第一个概念', () => {
 test('UnitTabs 列出所有单元', () => {
   render(<App />);
   expect(screen.getByRole('button', { name: '正负数初步' })).toBeInTheDocument();
-  expect(screen.getByRole('button', { name: /几何小实践/ })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: '几何小实践(面积)' })).toBeInTheDocument();
 });
 
 test('点击几何 tab 切到几何单元(概念 1 — 平行四边形的面积)', async () => {
   render(<App />);
-  await userEvent.click(screen.getByRole('button', { name: /几何小实践/ }));
+  await userEvent.click(screen.getByRole('button', { name: '几何小实践(面积)' }));
   expect(screen.getByRole('heading', { name: '平行四边形的面积' })).toBeInTheDocument();
 });
 
