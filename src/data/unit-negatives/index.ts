@@ -3,7 +3,7 @@ import { conceptWhyNegatives } from './concept-1-why-negatives';
 import { conceptReadWrite } from './concept-2-read-write';
 import { conceptNumberLine } from './concept-3-number-line';
 import { conceptCompare } from './concept-4-compare';
-// M2 会在这里继续 import 概念 5，并 push 进 concepts 数组
+import { conceptApply } from './concept-5-apply';
 
 export const unitNegatives: Unit = {
   id: 'negatives',
@@ -14,6 +14,6 @@ export const unitNegatives: Unit = {
     conceptReadWrite,
     conceptNumberLine,
     conceptCompare,
-    // 概念 5（M2 加）
+    conceptApply,
   ],
 };
