@@ -43,3 +43,9 @@ test('渲染 decimalPointShifter', () => {
   render(<Widget spec={spec} />);
   expect(screen.getByTestId('decimal-shifter')).toBeInTheDocument();
 });
+
+test('渲染 longDivision', () => {
+  const spec: WidgetSpec = { kind: 'longDivision', dividend: 1, divisor: 3, maxDigits: 4 };
+  render(<Widget spec={spec} />);
+  expect(screen.getByTestId('long-division')).toBeInTheDocument();
+});

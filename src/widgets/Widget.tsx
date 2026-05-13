@@ -9,6 +9,7 @@ import { AreaUnitGrid } from './AreaUnitGrid';
 import { BalanceScale } from './BalanceScale';
 import { EquationSteps } from './EquationSteps';
 import { DecimalPointShifter } from './DecimalPointShifter';
+import { LongDivision } from './LongDivision';
 
 export function Widget({ spec }: { spec: WidgetSpec }) {
   switch (spec.kind) {
@@ -32,6 +33,8 @@ export function Widget({ spec }: { spec: WidgetSpec }) {
       return <EquationSteps {...spec} />;
     case 'decimalPointShifter':
       return <DecimalPointShifter {...spec} />;
+    case 'longDivision':
+      return <LongDivision {...spec} />;
     default:
       return <div className="widget widget-error">（这个互动暂时还没做好）</div>;
   }
