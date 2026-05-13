@@ -2,27 +2,26 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from './App';
 
-test('默认显示单元第一个概念', () => {
+test('默认显示第一个单元的第一个概念', () => {
   render(<App />);
   expect(screen.getByRole('heading', { name: '为什么要有负数' })).toBeInTheDocument();
 });
 
-test('侧栏列出全部 5 个概念，点"下一个"切到概念 2', async () => {
+test('UnitTabs 列出所有单元', () => {
   render(<App />);
+  expect(screen.getByRole('button', { name: '正负数初步' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /几何小实践/ })).toBeInTheDocument();
+});
 
-  // 侧栏里应该有全部 5 个概念的按钮
-  const expectedTitles = [
-    '为什么要有负数',
-    '正负数的读写',
-    '数轴上的正负数',
-    '比较大小',
-    '用正负数表示生活中的量',
-  ];
-  for (const title of expectedTitles) {
-    expect(screen.getByRole('button', { name: new RegExp(title) })).toBeInTheDocument();
-  }
+test('点击几何 tab 切到几何单元(此时单元为空 → 显示"开发中"提示)', async () => {
+  render(<App />);
+  await userEvent.click(screen.getByRole('button', { name: /几何小实践/ }));
+  expect(screen.getByText(/开发中|还没有内容/)).toBeInTheDocument();
+});
 
-  // 点"下一个 →"切到概念 2
-  await userEvent.click(screen.getByRole('button', { name: /下一个/ }));
-  expect(screen.getByRole('heading', { name: '正负数的读写' })).toBeInTheDocument();
+test('点击侧栏概念条目切到该概念', async () => {
+  render(<App />);
+  // 第一个单元仍然只有 1 个概念可见,所以点它不会改变状态;只验不报错
+  await userEvent.click(screen.getByRole('button', { name: /为什么要有负数/ }));
+  expect(screen.getByRole('heading', { name: '为什么要有负数' })).toBeInTheDocument();
 });

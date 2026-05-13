@@ -1,52 +1,104 @@
 import { useEffect, useReducer, useState } from 'react';
-import { pilotUnit, conceptsInPilot } from './data';
+import { course } from './data';
 import { subscribeProgress } from './lib/progress';
 import { ProgressBar } from './components/ProgressBar';
 import { Sidebar } from './components/Sidebar';
 import { ConceptPage } from './components/ConceptPage';
+import { UnitTabs } from './components/UnitTabs';
 
-function readHash(): string | null {
-  const h = window.location.hash.replace(/^#\/?/, '');
-  return h || null;
+// hash 形如 `#/unit-id/concept-id`;向后兼容旧版只有 concept-id 的 hash
+function readHash(): { unitId: string | null; conceptId: string | null } {
+  const raw = window.location.hash.replace(/^#\/?/, '');
+  if (!raw) return { unitId: null, conceptId: null };
+  const parts = raw.split('/');
+  if (parts.length === 1) return { unitId: null, conceptId: parts[0] || null };
+  return { unitId: parts[0] || null, conceptId: parts[1] || null };
 }
 
 export function App() {
-  const ids = conceptsInPilot.map((c) => c.id);
-  const [currentId, setCurrentId] = useState<string>(() => {
-    const fromHash = readHash();
-    return fromHash && ids.includes(fromHash) ? fromHash : ids[0];
-  });
-  const [, forceRerender] = useReducer((x: number) => x + 1, 0);
+  const initialUnitId = (() => {
+    const { unitId, conceptId } = readHash();
+    if (unitId && course.units.some((u) => u.id === unitId)) return unitId;
+    // 旧 hash:只给了 concept-id,找哪个 unit 含这个 concept
+    if (conceptId) {
+      const u = course.units.find((u) => u.concepts.some((c) => c.id === conceptId));
+      if (u) return u.id;
+    }
+    return course.units[0].id;
+  })();
+  const [selectedUnitId, setSelectedUnitId] = useState<string>(initialUnitId);
 
-  // 进度变化时重渲染（让侧栏的 ✓ / 分数刷新）
+  const currentUnit = course.units.find((u) => u.id === selectedUnitId) ?? course.units[0];
+  const conceptIds = currentUnit.concepts.map((c) => c.id);
+
+  const initialConceptId = (() => {
+    const { conceptId } = readHash();
+    if (conceptId && conceptIds.includes(conceptId)) return conceptId;
+    return conceptIds[0] ?? '';
+  })();
+  const [currentConceptId, setCurrentConceptId] = useState<string>(initialConceptId);
+
+  const [, forceRerender] = useReducer((x: number) => x + 1, 0);
   useEffect(() => subscribeProgress(forceRerender), []);
 
-  // currentId 变了 → 写回 hash
-  useEffect(() => { window.location.hash = `#/${currentId}`; }, [currentId]);
+  // 单元切换:重置到该单元第一个概念
+  function selectUnit(id: string) {
+    const u = course.units.find((u) => u.id === id);
+    if (!u) return;
+    setSelectedUnitId(id);
+    setCurrentConceptId(u.concepts[0]?.id ?? '');
+  }
 
-  // 浏览器前进/后退改了 hash → 跟着切
+  // hash 同步
   useEffect(() => {
-    const onHash = () => { const h = readHash(); if (h && ids.includes(h)) setCurrentId(h); };
+    window.location.hash = `#/${selectedUnitId}/${currentConceptId}`;
+  }, [selectedUnitId, currentConceptId]);
+
+  useEffect(() => {
+    const onHash = () => {
+      const { unitId, conceptId } = readHash();
+      if (unitId && course.units.some((u) => u.id === unitId)) {
+        const u = course.units.find((u) => u.id === unitId)!;
+        setSelectedUnitId(unitId);
+        if (conceptId && u.concepts.some((c) => c.id === conceptId)) {
+          setCurrentConceptId(conceptId);
+        }
+      }
+    };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const index = Math.max(0, ids.indexOf(currentId));
-  const concept = conceptsInPilot[index];
+  if (currentUnit.concepts.length === 0) {
+    return (
+      <div className="app">
+        <UnitTabs units={course.units} currentId={selectedUnitId} onSelect={selectUnit} />
+        <div className="app-body">
+          <main className="content">
+            <p style={{ padding: 24, color: 'var(--muted)' }}>这个单元还没有内容(开发中)。换一个单元试试。</p>
+          </main>
+        </div>
+      </div>
+    );
+  }
+
+  const index = Math.max(0, conceptIds.indexOf(currentConceptId));
+  const concept = currentUnit.concepts[index];
 
   return (
     <div className="app">
-      <ProgressBar unitTitle={pilotUnit.title} currentIndex={index} total={conceptsInPilot.length} />
+      <ProgressBar unitTitle={currentUnit.title} currentIndex={index} total={currentUnit.concepts.length} />
+      <UnitTabs units={course.units} currentId={selectedUnitId} onSelect={selectUnit} />
       <div className="app-body">
-        <Sidebar concepts={conceptsInPilot} currentId={currentId} onSelect={setCurrentId} />
+        <Sidebar concepts={currentUnit.concepts} currentId={currentConceptId} onSelect={setCurrentConceptId} />
         <main className="content">
           <ConceptPage
             concept={concept}
             hasPrev={index > 0}
-            hasNext={index < conceptsInPilot.length - 1}
-            onPrev={() => setCurrentId(ids[index - 1])}
-            onNext={() => setCurrentId(ids[index + 1])}
+            hasNext={index < currentUnit.concepts.length - 1}
+            onPrev={() => setCurrentConceptId(conceptIds[index - 1])}
+            onNext={() => setCurrentConceptId(conceptIds[index + 1])}
           />
         </main>
       </div>
