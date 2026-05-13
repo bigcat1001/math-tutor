@@ -13,3 +13,9 @@ test('未知 kind 显示兜底文案不崩溃', () => {
   render(<Widget spec={{ kind: 'notYet' }} />);
   expect(screen.getByText('（这个互动暂时还没做好）')).toBeInTheDocument();
 });
+
+test('渲染 shapeMorph', () => {
+  const spec: WidgetSpec = { kind: 'shapeMorph', mode: 'parallelogramToRect', base: 100, height: 60 };
+  render(<Widget spec={spec} />);
+  expect(screen.getByTestId('shape-morph')).toBeInTheDocument();
+});
