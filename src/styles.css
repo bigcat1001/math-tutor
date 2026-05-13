@@ -135,3 +135,12 @@ input[type="text"], input[type="number"], textarea {
 .scenario-cards .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0; }
 .scenario-cards .controls button.chosen { border-color: var(--accent); background: var(--accent-soft); }
 .scenario-cards .progress-dots { color: var(--muted); }
+
+/* ScenarioCards 翻页入场 */
+@keyframes scenario-card-slide-in {
+  from { transform: translateX(24px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+.scenario-cards .card {
+  animation: scenario-card-slide-in 260ms ease-out;
+}

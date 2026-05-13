@@ -32,7 +32,7 @@ export function ScenarioCards({ cards }: Props) {
   return (
     <div className="widget scenario-cards">
       <p className="progress-dots">第 {idx + 1} 张 / 共 {cards.length} 张</p>
-      <div className="card">{card.prompt}</div>
+      <div className="card" key={idx}>{card.prompt}</div>
       <div className="controls">
         <span>这个数是：</span>
         <button className={sign === '+' ? 'chosen' : ''} disabled={phase === 'checked'} onClick={() => setSign('+')}>正数（＋）</button>
