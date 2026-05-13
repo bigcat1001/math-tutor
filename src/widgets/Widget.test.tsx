@@ -73,3 +73,9 @@ test('渲染 boxNet', () => {
   render(<Widget spec={spec} />);
   expect(screen.getByTestId('box-net')).toBeInTheDocument();
 });
+
+test('渲染 volumeFill', () => {
+  const spec: WidgetSpec = { kind: 'volumeFill', container: { length: 4, width: 3, height: 2 }, fillType: 'water', unit: 'cm' };
+  render(<Widget spec={spec} />);
+  expect(screen.getByTestId('volume-fill')).toBeInTheDocument();
+});
