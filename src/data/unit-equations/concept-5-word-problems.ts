@@ -14,6 +14,12 @@ export const conceptWordProblems: Concept = {
   },
   explain: [
     { type: 'p', text: '举个例子:小明今年比哥哥小 5 岁,哥哥今年 12 岁。小明今年多少岁?' },
+    { type: 'equationFlowMini', steps: [
+      { label: '设', text: '小明 x 岁' },
+      { label: '找', text: '小明+5=哥哥' },
+      { label: '列', text: 'x+5=12' },
+      { label: '验', text: '7+5=12' },
+    ] },
     { type: 'p', text: '**设**:小明今年 x 岁。\n**等量关系**:小明的年龄 + 5 = 哥哥的年龄(因为哥哥比小明大 5 岁,小明加上 5 就等于哥哥)。\n**方程**:x + 5 = 12。\n**解**:x = 12 - 5 = 7 岁。\n**检验**:小明 7 岁,哥哥 12 岁,12 - 7 = 5 ✓ 正好差 5 岁,故事对得上。' },
     { type: 'callout', text: '关键陷阱预防:\n① **设单位**别漏 — "x 岁"而不是只写"x"。\n② **等量关系**要找清楚 — "比 a 大 5"是 x = a + 5(不是 x = a - 5);"是 a 的 3 倍"是 x = 3a(不是 a = 3x)。\n③ **检验**这一步别省 — 它能抓出多数算错。' },
     { type: 'table', headers: ['题里的语言', '等量关系'], rows: [

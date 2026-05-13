@@ -44,3 +44,23 @@ test('派发 altitudeMini', () => {
   render(<ExplainSection blocks={[{ type: 'altitudeMini', items: [] }]} />);
   expect(screen.getByTestId('figure-altitudeMini')).toBeInTheDocument();
 });
+
+test('派发 decimalAreaMini', () => {
+  render(<ExplainSection blocks={[{ type: 'decimalAreaMini', columns: 10, rows: 10, xCount: 4, yCount: 5, xLabel: '0.4', yLabel: '0.5', resultLabel: '0.20' }]} />);
+  expect(screen.getByTestId('figure-decimalAreaMini')).toBeInTheDocument();
+});
+
+test('派发 equationFlowMini', () => {
+  render(<ExplainSection blocks={[{ type: 'equationFlowMini', steps: [{ label: '设', text: 'x' }, { label: '列', text: 'x+5=12' }] }]} />);
+  expect(screen.getByTestId('figure-equationFlowMini')).toBeInTheDocument();
+});
+
+test('派发 probabilityBagMini', () => {
+  render(<ExplainSection blocks={[{ type: 'probabilityBagMini', title: '袋子', targetLabel: '红球', fraction: '2/5', balls: [{ label: '红', color: '#e74c3c', count: 2 }] }]} />);
+  expect(screen.getByTestId('figure-probabilityBagMini')).toBeInTheDocument();
+});
+
+test('派发 frequencyBarsMini', () => {
+  render(<ExplainSection blocks={[{ type: 'frequencyBarsMini', title: '频率', bars: [{ label: '10 次', value: 6, max: 10, color: 'var(--warn)' }] }]} />);
+  expect(screen.getByTestId('figure-frequencyBarsMini')).toBeInTheDocument();
+});

@@ -12,6 +12,11 @@ export const conceptFairGame: Concept = {
   },
   explain: [
     { type: 'p', text: '**判定游戏公平的方法**:\n① 列出每个人获胜对应的"有利结果"\n② 算各自的可能性(分数)\n③ 比较 — 相等就公平,不等就不公平' },
+    { type: 'frequencyBarsMini', title: '同一个骰子,分法不同,公平性不同', bars: [
+      { label: '甲:1,2,3', value: 3, max: 6, color: 'var(--accent)', note: '3/6' },
+      { label: '乙:4,5,6', value: 3, max: 6, color: '#3b7fb8', note: '3/6,公平' },
+      { label: '丙:1,2,3,4', value: 4, max: 6, color: 'var(--warn)', note: '4/6,占优' },
+    ] },
     { type: 'callout', text: '设计公平游戏的关键:**把所有可能结果分给参与者,分得尽量平均**。\n例:6 面骰子,2 人玩 — 各占 3 面就公平;3 人玩 — 各占 2 面就公平;4 人玩 — 不能平分 6 面,设计时要小心(可能要换工具或加规则)。' },
     { type: 'p', text: '反过来想:**如果一个游戏不公平,你能怎么改让它公平?**\n例:袋子 4 红 2 蓝,A 摸到红赢,B 摸到蓝赢 — 4/6 vs 2/6 不公平。让它公平的办法 — 改成 3 红 3 蓝;或者让 B 加一些规则(摸到蓝再多一分)。' },
   ],

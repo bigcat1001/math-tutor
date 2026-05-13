@@ -12,6 +12,7 @@ export const conceptDecimalTimesDecimal: Concept = {
   explain: [
     { type: 'p', text: '小数 × 小数,跟前面一样:**先按整数乘,再点小数点**。但**点小数点的位数 = 两个因数的小数位数加起来**。' },
     { type: 'p', text: '例 0.4 × 0.5:先按整数:4 × 5 = 20。0.4 有 1 位小数,0.5 也有 1 位 → 共 2 位 → 积点 2 位:0.20(末尾的 0 可以去掉,即 0.2)。' },
+    { type: 'decimalAreaMini', columns: 10, rows: 10, xCount: 4, yCount: 5, xLabel: '0.4', yLabel: '0.5', resultLabel: '20/100 = 0.20' },
     { type: 'callout', text: '关键陷阱:**两个因数都是小数时,积的小数位数是两位加起来 — 别只点 1 位!**\n0.4 × 0.5 = 0.2(不是 2 或 0.20 留 0,但 0.20 也对,化简是 0.2)。' },
     { type: 'table', headers: ['题', '整数乘', '位数总和', '积'], rows: [
       ['0.4 × 0.5', '4×5=20', '1+1=2', '0.20 = 0.2'],

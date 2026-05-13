@@ -12,6 +12,11 @@ export const conceptEqualLikelihood: Concept = {
   explain: [
     { type: 'p', text: '**等可能**:几种结果中,每种出现的机会都一样。\n例:扔一个标准硬币,正面和反面各 1/2 可能。\n摇一个 6 面骰子,出现 1、2、3、4、5、6 每种各 1/6 可能。' },
     { type: 'p', text: '**怎么算可能性**:用分数。\nP(某结果) = **有利结果数 / 总结果数**。\n例:摇骰子,P(出现 5) = 1/6(只有"5"这一面是有利的,共 6 面)。' },
+    { type: 'probabilityBagMini', title: '袋子里 2 红 3 蓝 5 绿', targetLabel: '抽到红球', fraction: '2/10 = 1/5', balls: [
+      { label: '红', color: '#e74c3c', count: 2 },
+      { label: '蓝', color: '#3498db', count: 3 },
+      { label: '绿', color: '#2f7d4f', count: 5 },
+    ] },
     { type: 'callout', text: '关键陷阱:**分母不要只数"特殊"的那部分,要数总数**。\n例:袋子里 2 红 3 蓝 5 球。P(抽到红) = 红球数 / 总球数 = 2/(2+3+5) = 2/10 = 1/5。\n别只想"红有 2 个" — 总数得包含所有球。' },
     { type: 'table', headers: ['情景', '有利结果数', '总数', '可能性'], rows: [
       ['扔硬币正面', '1', '2', '1/2'],

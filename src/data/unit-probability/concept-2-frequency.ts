@@ -12,6 +12,11 @@ export const conceptFrequency: Concept = {
   explain: [
     { type: 'p', text: '**理论可能性**:用算的,如硬币 P(正)=1/2,骰子 P(任一面)=1/6。' },
     { type: 'p', text: '**实验频率**:实际做实验得到的比例。\n频率 = 某结果出现次数 / 总次数。' },
+    { type: 'frequencyBarsMini', title: '次数越多,越接近 1/2 的直觉', bars: [
+      { label: '10 次', value: 6, max: 10, color: 'var(--warn)', note: '6 次正面也很正常' },
+      { label: '100 次', value: 53, max: 100, color: '#3b7fb8', note: '开始靠近 50' },
+      { label: '1000 次', value: 502, max: 1000, color: 'var(--accent)', note: '更接近 500' },
+    ] },
     { type: 'callout', text: '关键直觉:**做的次数越多,频率越接近理论可能性**。\n这叫"大数定律"。次数少时(10 次),频率波动很大;次数多时(1000 次),频率非常接近理论值。' },
     { type: 'p', text: '所以判断一个硬币"作弊"不能只看 10 次的结果。要看 100 次、1000 次的累计频率 — 如果一直偏离 1/2,才有理由怀疑。' },
     { type: 'table', headers: ['扔硬币次数', '理论 P(正)', '可能出现的实际正面数'], rows: [

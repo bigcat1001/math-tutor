@@ -12,6 +12,7 @@ export const conceptDecimalTimesInt: Concept = {
   explain: [
     { type: 'p', text: '小数乘整数的方法:**先按整数乘,再点上小数点**。比如 0.5 × 3:先算 5 × 3 = 15,再点小数点 — 因为 0.5 有 1 位小数,积也点 1 位:1.5。' },
     { type: 'p', text: '为什么:0.5 = 5 × 0.1。所以 0.5 × 3 = 5 × 0.1 × 3 = 15 × 0.1 = 1.5。' },
+    { type: 'decimalAreaMini', columns: 10, rows: 3, xCount: 5, yCount: 3, xLabel: '每段 0.5', yLabel: '3 段', resultLabel: '15 个 0.1 = 1.5' },
     { type: 'callout', text: '关键陷阱:**别忘了点小数点!** 算完整数乘法 5×3=15,如果忘了点回小数点直接写 15,就错了。\n小数点的位置数法:**因数共有几位小数,积就有几位小数**。0.5 (1 位) × 3 (0 位) = 共 1 位,所以 1.5。' },
     { type: 'table', headers: ['题', '先按整数算', '点小数点', '积'], rows: [
       ['0.5 × 3',   '5 × 3 = 15',   '0.5 共 1 位 → 积 1 位', '1.5'],

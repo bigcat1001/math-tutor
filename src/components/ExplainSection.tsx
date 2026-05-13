@@ -3,6 +3,10 @@ import { DirectionPair } from './figures/DirectionPair';
 import { ThermometerMini } from './figures/ThermometerMini';
 import { NumberLineMini } from './figures/NumberLineMini';
 import { AltitudeMini } from './figures/AltitudeMini';
+import { DecimalAreaMini } from './figures/DecimalAreaMini';
+import { EquationFlowMini } from './figures/EquationFlowMini';
+import { ProbabilityBagMini } from './figures/ProbabilityBagMini';
+import { FrequencyBarsMini } from './figures/FrequencyBarsMini';
 
 export function ExplainSection({ blocks }: { blocks: ExplainBlock[] }) {
   return (
@@ -29,6 +33,14 @@ export function ExplainSection({ blocks }: { blocks: ExplainBlock[] }) {
             return <NumberLineMini key={i} min={b.min} max={b.max} step={b.step} marks={b.marks} connectors={b.connectors} directionLabels={b.directionLabels} />;
           case 'altitudeMini':
             return <AltitudeMini key={i} items={b.items} seaLevelLabel={b.seaLevelLabel} />;
+          case 'decimalAreaMini':
+            return <DecimalAreaMini key={i} columns={b.columns} rows={b.rows} xCount={b.xCount} yCount={b.yCount} xLabel={b.xLabel} yLabel={b.yLabel} resultLabel={b.resultLabel} />;
+          case 'equationFlowMini':
+            return <EquationFlowMini key={i} steps={b.steps} />;
+          case 'probabilityBagMini':
+            return <ProbabilityBagMini key={i} title={b.title} balls={b.balls} targetLabel={b.targetLabel} fraction={b.fraction} />;
+          case 'frequencyBarsMini':
+            return <FrequencyBarsMini key={i} title={b.title} bars={b.bars} />;
         }
       })}
     </section>
