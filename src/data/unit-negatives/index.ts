@@ -1,0 +1,13 @@
+import type { Unit } from '../../lib/types';
+import { conceptWhyNegatives } from './concept-1-why-negatives';
+// M2 会在这里继续 import 概念 2–5，并 push 进 concepts 数组
+
+export const unitNegatives: Unit = {
+  id: 'negatives',
+  title: '正负数初步',
+  intro: '生活里有很多"一对相反的事"——存钱和取钱、上楼和下楼、零上和零下。这个单元我们学一种新的数：负数，专门用来记这些相反的量；还会用一条"数轴"把所有的数排好队，看清谁大谁小。',
+  concepts: [
+    conceptWhyNegatives,
+    // 概念 2–5（M2 加）
+  ],
+};
