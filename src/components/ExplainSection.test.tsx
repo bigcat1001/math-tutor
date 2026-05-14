@@ -74,3 +74,21 @@ test('派发 unitConversion3D', () => {
   render(<ExplainSection blocks={[{ type: 'unitConversion3D', bigSide: 1, bigUnit: 'm', smallSide: 100, smallUnit: 'cm' }]} />);
   expect(screen.getByTestId('figure-unitConversion3D')).toBeInTheDocument();
 });
+
+test('派发 historyComic', () => {
+  render(<ExplainSection blocks={[{
+    type: 'historyComic',
+    title: '古代账房为什么需要负数',
+    time: '古代商业账本',
+    problem: '账本要分清收入和支出。',
+    mathIdea: '正负数表示相反方向。',
+    panels: [
+      { scene: 'trade', caption: '收入进账。', speech: '记 +50。' },
+      { scene: 'trade', caption: '欠款出账。', speech: '记 -80。' },
+      { scene: 'trade', caption: '方向清楚。', speech: '看符号。' },
+    ],
+  }]} />);
+  expect(screen.getByTestId('figure-historyComic')).toBeInTheDocument();
+  expect(screen.getByText('数学史小漫画')).toBeInTheDocument();
+  expect(screen.getByText('古代账房为什么需要负数')).toBeInTheDocument();
+});

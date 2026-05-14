@@ -1,4 +1,5 @@
-import type { Course } from '../lib/types';
+import type { Course, Subject, SubjectId } from '../lib/types';
+import { physicsCourse } from './physics';
 import { unitNegatives } from './unit-negatives';
 import { unitGeometry } from './unit-geometry';
 import { unitEquations } from './unit-equations';
@@ -41,11 +42,12 @@ import { unitG9aTrig } from './unit-g9a-trig';
 import { unitG9aQuadraticFn } from './unit-g9a-quadratic-fn';
 import { unitG9bCircle } from './unit-g9b-circle';
 import { unitG9bStatFinal } from './unit-g9b-stat-final';
+import { withHistoryComics } from './historyComics';
 
 export const course: Course = {
   id: 'huijiao-grade5-term1',
   title: '数学提前学 · 沪教版五年级上',
-  units: [
+  units: withHistoryComics([
     unitNegatives,
     unitGeometry,
     unitEquations,
@@ -88,8 +90,20 @@ export const course: Course = {
     unitG9aQuadraticFn,
     unitG9bCircle,
     unitG9bStatFinal,
-  ],
+  ]),
 };
 
 export const pilotUnit = course.units[0];
 export const conceptsInPilot = pilotUnit.concepts;
+
+// 多科目支持 — course 是数学的别名,physicsCourse 是物理
+export const mathCourse: Course = course;
+
+export const subjects: Subject[] = [
+  { id: 'math', title: '数学', emoji: '📚', course: mathCourse },
+  { id: 'phy', title: '物理', emoji: '⚡', course: physicsCourse },
+];
+
+export function subjectById(id: SubjectId): Subject {
+  return subjects.find((s) => s.id === id) ?? subjects[0];
+}

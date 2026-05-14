@@ -18,6 +18,15 @@ import { CircleMini } from './figures/CircleMini';
 import { TermGrid } from './figures/TermGrid';
 import { AngleConditionMini } from './figures/AngleConditionMini';
 import { CoordinateMini } from './figures/CoordinateMini';
+import { HistoryComic } from './figures/HistoryComic';
+import { ScientistSay } from './figures/ScientistSay';
+import { ForceArrowMini } from './figures/ForceArrowMini';
+import { CircuitMini } from './figures/CircuitMini';
+import { WaveMini } from './figures/WaveMini';
+import { LightPathMini } from './figures/LightPathMini';
+import { MagneticLineMini } from './figures/MagneticLineMini';
+import { ThermometerPhysMini } from './figures/ThermometerPhysMini';
+import { MoleculeMini } from './figures/MoleculeMini';
 
 export function ExplainSection({ blocks }: { blocks: ExplainBlock[] }) {
   return (
@@ -74,6 +83,24 @@ export function ExplainSection({ blocks }: { blocks: ExplainBlock[] }) {
             return <AngleConditionMini key={i} pairs={b.pairs} />;
           case 'coordinateMini':
             return <CoordinateMini key={i} points={b.points} />;
+          case 'historyComic':
+            return <HistoryComic key={i} title={b.title} time={b.time} problem={b.problem} mathIdea={b.mathIdea} panels={b.panels} />;
+          case 'scientistSay':
+            return <ScientistSay key={i} expression={b.expression} text={b.text} />;
+          case 'forceArrowMini':
+            return <ForceArrowMini key={i} arrows={b.arrows} objectLabel={b.objectLabel} />;
+          case 'circuitMini':
+            return <CircuitMini key={i} components={b.components} isClosed={b.isClosed} />;
+          case 'waveMini':
+            return <WaveMini key={i} frequency={b.frequency} amplitude={b.amplitude} label={b.label} color={b.color} />;
+          case 'lightPathMini':
+            return <LightPathMini key={i} mode={b.mode} incidentAngle={b.incidentAngle} />;
+          case 'magneticLineMini':
+            return <MagneticLineMini key={i} magnetType={b.magnetType} />;
+          case 'thermometerPhysMini':
+            return <ThermometerPhysMini key={i} tempC={b.tempC} stateLabel={b.stateLabel} />;
+          case 'moleculeMini':
+            return <MoleculeMini key={i} state={b.state} />;
         }
       })}
     </section>

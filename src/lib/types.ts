@@ -15,6 +15,7 @@ export type ExplainBlock =
   | { type: 'equationFlowMini'; steps: { label: string; text: string }[] }
   | { type: 'probabilityBagMini'; title: string; balls: { label: string; color: string; count: number }[]; targetLabel: string; fraction: string }
   | { type: 'frequencyBarsMini'; title: string; bars: { label: string; value: number; max: number; color: string; note?: string }[] }
+  | { type: 'historyComic'; title: string; time: string; problem: string; mathIdea: string; panels: { caption: string; speech: string; scene: 'trade' | 'land' | 'decimal' | 'balance' | 'chance' }[] }
   | { type: 'cuboid3D';
       length: number; width: number; height: number;
       unit?: string;
@@ -72,6 +73,47 @@ export type ExplainBlock =
     }
   | { type: 'coordinateMini';
       points: { x: number; y: number; label: string; color?: string }[];
+    }
+  // ============ 物理 figure(初中物理) ============
+  | { type: 'scientistSay';
+      // 小科学家说话气泡(穿插在 explain 中的角色化插图)
+      expression: 'curious' | 'aha' | 'wow' | 'excited' | 'thinking';
+      text: string;
+    }
+  | { type: 'forceArrowMini';
+      // 力的箭头示意(可多个箭头同时画)
+      arrows: { dx: number; dy: number; label: string; color?: string }[];
+      objectLabel?: string;   // 受力物体(默认🪨)
+    }
+  | { type: 'circuitMini';
+      // 简单串联电路示意(电池 + 灯泡 + 开关)
+      components: ('battery' | 'bulb' | 'switch' | 'wire')[];
+      isClosed?: boolean;     // 开关闭合时灯亮
+    }
+  | { type: 'waveMini';
+      // 静态正弦波示意
+      frequency: number;      // 1-3,影响波形密度
+      amplitude: number;      // 振幅(SVG 像素)
+      label?: string;         // "高音" / "强光"
+      color?: string;
+    }
+  | { type: 'lightPathMini';
+      // 光路示意(反射 / 折射 / 直线)
+      mode: 'reflect' | 'refract' | 'straight';
+      incidentAngle?: number; // 入射角(度)
+    }
+  | { type: 'magneticLineMini';
+      // 磁场线示意(条形磁铁周围)
+      magnetType: 'bar' | 'currentWire';
+    }
+  | { type: 'thermometerPhysMini';
+      // 物理温度计(可标三态变化温度)
+      tempC: number;          // 当前温度
+      stateLabel?: string;    // "固态" / "液态" / "气态"
+    }
+  | { type: 'moleculeMini';
+      // 分子运动示意(固态有序排列 / 液态半排列 / 气态散乱)
+      state: 'solid' | 'liquid' | 'gas';
     };
 
 // 交互演示组件的配置（判别联合，kind 决定用哪个组件）
@@ -286,6 +328,110 @@ export type WidgetSpec =
     }
   | { kind: 'circleTheorems';
       centerAngle?: number;
+    }
+  // ============ 物理 widget(初中物理 八上→九下) ============
+  | { kind: 'scientistCharacter';
+      // 小科学家可交互角色 — 多个表情之间切换 + 对话气泡
+      initialExpression: 'curious' | 'aha' | 'wow' | 'excited' | 'thinking';
+      sayings: { expression: 'curious' | 'aha' | 'wow' | 'excited' | 'thinking'; text: string }[];
+    }
+  | { kind: 'speedDistanceTime';
+      // v = s / t 三滑块
+      initialSpeed: number;
+      initialTime: number;
+      // 显示哪种关系:计算速度、计算路程、计算时间
+      mode: 'computeSpeed' | 'computeDistance' | 'computeTime';
+    }
+  | { kind: 'forceVectors';
+      // 力的合成 — 两个或多个力箭头叠加
+      forces: { dx: number; dy: number; label: string; color?: string }[];
+      objectLabel?: string;
+    }
+  | { kind: 'frictionDemo';
+      // 摩擦力演示 — 物体被推 + 表面粗糙度可调
+      surfaceTypes: { label: string; friction: number; color: string }[];
+      pushForce: number;
+    }
+  | { kind: 'leverBalance';
+      // 杠杆平衡 — 左右各加砝码 + 力臂可调
+      pivotPosition: number;       // 支点位置(0-100)
+      initialLeftMass: number;     // 左侧物体质量(g)
+      initialLeftArm: number;      // 左侧力臂(0-50)
+      initialRightMass: number;
+      initialRightArm: number;
+    }
+  | { kind: 'pulleySystem';
+      // 滑轮组演示
+      mode: 'fixed' | 'movable' | 'compound';
+      loadMass: number;            // 重物质量
+    }
+  | { kind: 'buoyancyTank';
+      // 浮力演示 — 物体浮沉 + 液体密度可调
+      objectDensity: number;       // 物体密度(g/cm³)
+      liquidDensity: number;       // 液体密度(默认水 = 1)
+    }
+  | { kind: 'pressureColumn';
+      // 液体压强 — 深度可调,压强计读数变化
+      maxDepth: number;            // 最大深度(cm)
+      liquidDensity: number;       // 液体密度(默认水 = 1 g/cm³)
+    }
+  | { kind: 'waveAnimator';
+      // 波形动画 — 频率/振幅可调
+      initialFrequency: number;    // Hz
+      initialAmplitude: number;    // SVG 像素
+      waveType: 'sound' | 'light' | 'water';
+    }
+  | { kind: 'lightRefractor';
+      // 光的反射/折射演示 — 入射角可调
+      mode: 'reflect' | 'refract';
+      initialAngle: number;        // 入射角(度)
+      mediumLabel?: string;        // "空气 → 水" / "空气 → 玻璃"
+    }
+  | { kind: 'lensRayDiagram';
+      // 凸透镜成像 — 物距可调
+      focalLength: number;         // 焦距(cm)
+      initialObjectDistance: number;
+    }
+  | { kind: 'temperatureSimulator';
+      // 物态变化模拟 — 物质温度可调
+      substanceName: string;       // "水" / "酒精"
+      meltingPoint: number;        // 熔点
+      boilingPoint: number;        // 沸点
+      initialTemp: number;
+    }
+  | { kind: 'densityBalance';
+      // 密度对比天平 — 同体积不同物质
+      objects: { label: string; density: number; color: string }[];
+      volume: number;              // 比较的体积(cm³)
+    }
+  | { kind: 'heatExchange';
+      // 热传递动画 — 两物体温度趋向一致
+      objectA: { name: string; mass: number; tempC: number; specificHeat: number };
+      objectB: { name: string; mass: number; tempC: number; specificHeat: number };
+    }
+  | { kind: 'circuitBuilder';
+      // 简单电路 — 电池 + 导线 + 灯泡 + 开关
+      mode: 'series' | 'parallel';
+      bulbCount: number;
+    }
+  | { kind: 'ohmsLaw';
+      // 欧姆定律 V = IR 三滑块
+      initialVoltage: number;
+      initialResistance: number;
+      mode: 'computeCurrent' | 'computeVoltage' | 'computeResistance';
+    }
+  | { kind: 'powerCalculator';
+      // 电功率 P = UI 三滑块
+      initialVoltage: number;
+      initialCurrent: number;
+    }
+  | { kind: 'magneticField';
+      // 磁场线分布 — 条形磁铁 / 通电导线 / 通电螺线管
+      mode: 'bar' | 'currentWire' | 'solenoid';
+    }
+  | { kind: 'electromagneticInduction';
+      // 电磁感应 — 磁铁/线圈相对运动产生电流
+      mode: 'magnetMoves' | 'coilMoves';
     };
 
 // 一道练习题
@@ -324,4 +470,14 @@ export type Course = {
   id: string;
   title: string;
   units: Unit[];
+};
+
+// 科目维度 — 数学 / 物理
+export type SubjectId = 'math' | 'phy';
+
+export type Subject = {
+  id: SubjectId;
+  title: string;
+  emoji: string;
+  course: Course;
 };

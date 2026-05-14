@@ -51,6 +51,17 @@ import { LeverBalance } from './LeverBalance';
 import { PulleySystem } from './PulleySystem';
 import { BuoyancyTank } from './BuoyancyTank';
 import { PressureColumn } from './PressureColumn';
+import { WaveAnimator } from './WaveAnimator';
+import { LightRefractor } from './LightRefractor';
+import { LensRayDiagram } from './LensRayDiagram';
+import { TemperatureSimulator } from './TemperatureSimulator';
+import { DensityBalance } from './DensityBalance';
+import { HeatExchange } from './HeatExchange';
+import { CircuitBuilder } from './CircuitBuilder';
+import { OhmsLaw } from './OhmsLaw';
+import { PowerCalculator } from './PowerCalculator';
+import { MagneticField } from './MagneticField';
+import { ElectromagneticInduction } from './ElectromagneticInduction';
 
 export function Widget({ spec }: { spec: WidgetSpec }) {
   switch (spec.kind) {
@@ -158,6 +169,28 @@ export function Widget({ spec }: { spec: WidgetSpec }) {
       return <BuoyancyTank {...spec} />;
     case 'pressureColumn':
       return <PressureColumn {...spec} />;
+    case 'waveAnimator':
+      return <WaveAnimator {...spec} />;
+    case 'lightRefractor':
+      return <LightRefractor {...spec} />;
+    case 'lensRayDiagram':
+      return <LensRayDiagram {...spec} />;
+    case 'temperatureSimulator':
+      return <TemperatureSimulator {...spec} />;
+    case 'densityBalance':
+      return <DensityBalance {...spec} />;
+    case 'heatExchange':
+      return <HeatExchange {...spec} />;
+    case 'circuitBuilder':
+      return <CircuitBuilder {...spec} />;
+    case 'ohmsLaw':
+      return <OhmsLaw {...spec} />;
+    case 'powerCalculator':
+      return <PowerCalculator {...spec} />;
+    case 'magneticField':
+      return <MagneticField {...spec} />;
+    case 'electromagneticInduction':
+      return <ElectromagneticInduction {...spec} />;
     default:
       return <div className="widget widget-error">（这个互动暂时还没做好）</div>;
   }

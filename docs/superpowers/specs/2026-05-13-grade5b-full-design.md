@@ -10,6 +10,7 @@
 |---|---|---|
 | 范围 | 五下全 6 单元(包括跟 5上 重叠的 2、3) | 家长明确要 2 和 3 也做,但内容深度跟 5上 不同(5上 = 入门;5下 = 进阶/应用) |
 | 每概念动画 | 主 demo widget(1 个,更复杂)+ explain 段穿插 2-3 个**带 ▶ 播放的 inline figure** | 上轮"动画"主要在 widget 上,explain 里的插图大多静态。这轮把 explain 也"活"起来 |
+| 数学史小漫画 | 每个单元至少 1 个,重点概念直接插入 explain 段 | 让孩子知道这个数学曾经解决过什么真实问题,不是只会做题 |
 | 不做 | 不回顾升级 5上 figure(只对 5下 新插入的 figure 用新"playable"机制) | 避免大规模回炉;5上 已交付 |
 | Markdown 文档 | 跳过(执行稿 §5 列的 markdown 产出) | 现有的 concept 数据 + explain blocks 已经是结构化"教案",再写 markdown 是重复劳动 |
 
@@ -127,6 +128,22 @@
 - ▶ 触发"放大看里面"
 - 用于讲"1 m³ = 1 000 000 cm³"
 
+### 3.3 `historyComic` (in ExplainBlock)
+
+```ts
+| { type: 'historyComic';
+    title: string;
+    time: string;
+    problem: string;
+    mathIdea: string;
+    panels: { caption: string; speech: string; scene: string }[];
+  }
+```
+
+- 固定 3 格漫画:真实问题 → 数学想法 → 今天怎么用。
+- 五下主题从 `docs/数学史故事漫画模块_五上到初中全阶段规划.md` 第 4 节选取。
+- 插图优先 SVG/组件生成,不引用不明版权图片。
+
 ## 4. 现有 figure 的"playable"升级
 
 每个 inline figure(directionPair / thermometerMini / numberLineMini / altitudeMini)**仅当 5下 新插入时**接受可选 `autoPlay?: boolean | 'onView'` 字段,或者一个 `playable?: true` 字段加 ▶ 按钮。
@@ -160,6 +177,7 @@
 
 - 6 个 五下 unit 都在 UnitTabs 出现,5下 排在 5上 后面
 - 每概念 ≥ 2 个动画元素(1 demo widget + ≥1 inline animated figure)
+- 每个单元 ≥ 1 个数学史小漫画;五下 6 单元都必须覆盖
 - 全套测试通过(目标 ~190-200);build 干净
 - 沪教版 §4 薄弱点持续覆盖:运算定律逆用(单元 1)、几何公式混淆(单元 4)、单位换算(单元 4 - 体积)、应用题审题(单元 3、5)、分数(单元 6 复习)、证明意识(单元 4 中提及但不做正式证明)
 

@@ -75,6 +75,63 @@ input[type="text"], input[type="number"], textarea {
 .explain th, .explain td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; }
 .explain th { background: var(--accent-soft); }
 
+/* 数学史小漫画 */
+.history-comic {
+  background: #fffdf8;
+  border: 1px solid #ded6c8;
+  border-radius: 12px;
+  padding: 14px;
+  margin: 16px 0;
+}
+.history-comic__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: baseline;
+  color: var(--muted);
+  font-size: 14px;
+}
+.history-comic__head strong { color: var(--ink); font-size: 18px; }
+.history-comic__tag {
+  background: #f4dfbf;
+  color: #7a5738;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-weight: 700;
+}
+.history-comic__setup {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 12px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.history-comic__panels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.history-comic__panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px;
+}
+.history-comic__panel svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.history-comic__panel p {
+  margin: 6px 0 0;
+  color: #444;
+  font-size: 14px;
+  line-height: 1.35;
+}
+@media (max-width: 720px) {
+  .history-comic__panels { grid-template-columns: 1fr; }
+}
+
 /* 练习 */
 .exercise { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; margin: 14px 0; }
 .exercise .stem { font-weight: 600; }
@@ -189,3 +246,34 @@ input[type="text"], input[type="number"], textarea {
 
 @keyframes eqstep-slide { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes cube-pop { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: scale(1); } }
+
+/* 科目切换器 — 顶部第一层 */
+.subject-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 10px 20px;
+  background: linear-gradient(180deg, #fff7e6, #fff);
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+}
+.subject-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 10px;
+  font-size: 15px;
+  min-height: 38px;
+  white-space: nowrap;
+}
+.subject-tab.current {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.subject-emoji {
+  font-size: 18px;
+}
