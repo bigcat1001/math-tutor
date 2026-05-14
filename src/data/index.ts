@@ -32,6 +32,15 @@ import { unitG8aRealNumbers } from './unit-g8a-real-numbers';
 import { unitG8aRadicals } from './unit-g8a-radicals';
 import { unitG8aQuadratic } from './unit-g8a-quadratic';
 import { unitG8aRightTriangle } from './unit-g8a-right-triangle';
+import { unitG8bQuadrilaterals } from './unit-g8b-quadrilaterals';
+import { unitG8bCoordinatePlane } from './unit-g8b-coordinate-plane';
+import { unitG8bLinearFunction } from './unit-g8b-linear-function';
+import { unitG8bInverseFunction } from './unit-g8b-inverse-function';
+import { unitG9aSimilarTriangles } from './unit-g9a-similar-triangles';
+import { unitG9aTrig } from './unit-g9a-trig';
+import { unitG9aQuadraticFn } from './unit-g9a-quadratic-fn';
+import { unitG9bCircle } from './unit-g9b-circle';
+import { unitG9bStatFinal } from './unit-g9b-stat-final';
 
 export const course: Course = {
   id: 'huijiao-grade5-term1',
@@ -70,6 +79,15 @@ export const course: Course = {
     unitG8aRadicals,
     unitG8aQuadratic,
     unitG8aRightTriangle,
+    unitG8bQuadrilaterals,
+    unitG8bCoordinatePlane,
+    unitG8bLinearFunction,
+    unitG8bInverseFunction,
+    unitG9aSimilarTriangles,
+    unitG9aTrig,
+    unitG9aQuadraticFn,
+    unitG9bCircle,
+    unitG9bStatFinal,
   ],
 };
 
