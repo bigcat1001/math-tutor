@@ -4,6 +4,8 @@ import { unitPhy8aSound } from './unit-phy8a-sound';
 import { unitPhy8aLight } from './unit-phy8a-light';
 import { unitPhy8bForce } from './unit-phy8b-force';
 import { unitPhy8bPressure } from './unit-phy8b-pressure';
+import { unitPhy8bBuoyancy } from './unit-phy8b-buoyancy';
+import { unitPhy8bSimpleMachines } from './unit-phy8b-simple-machines';
 
 // 物理 course — 单元会在后续 bundle 加入(沪教版初中物理八上→九下)
 export const physicsCourse: Course = {
@@ -15,6 +17,8 @@ export const physicsCourse: Course = {
     unitPhy8aLight,
     unitPhy8bForce,
     unitPhy8bPressure,
+    unitPhy8bBuoyancy,
+    unitPhy8bSimpleMachines,
     // 后续 bundle 注册
   ],
 };
