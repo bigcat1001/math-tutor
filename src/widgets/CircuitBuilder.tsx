@@ -144,8 +144,6 @@ function ParallelCircuit({ bulbCount, closed }: { bulbCount: number; closed: boo
   );
   const batCY = H / 2;
 
-  const swX1 = wireRight - 50;
-  const swX2 = wireRight + 30;
   const swY = batCY;
 
   return (

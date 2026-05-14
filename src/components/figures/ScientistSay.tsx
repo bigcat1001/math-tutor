@@ -49,7 +49,6 @@ export function ScientistSay({ expression, text }: Props) {
       {/* text inside bubble — wrap via foreignObject for multi-line */}
       <foreignObject x={bx + 8} y={by + 4} width={bw - 16} height={bh - 8}>
         <div
-          xmlns="http://www.w3.org/1999/xhtml"
           style={{
             fontSize: 12,
             lineHeight: 1.4,

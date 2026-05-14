@@ -104,9 +104,6 @@ export const ElectromagneticInduction: FC<Props> = ({ mode }) => {
   const magnetTargetX = coilX - 80;
   const coilTargetX = magnetBaseX + 80;
 
-  const magnetX = mode === 'magnetMoves' && animState === 'done'
-    ? magnetTargetX
-    : magnetBaseX;
   const displayCoilX = mode === 'coilMoves' && animState === 'done'
     ? coilTargetX
     : coilX;

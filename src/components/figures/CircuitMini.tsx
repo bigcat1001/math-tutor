@@ -7,7 +7,6 @@ type Component = Props['components'][number];
 // SVG 240x120; layout: components spread horizontally, wires connect top+bottom rails
 const W = 240, H = 120;
 const RAIL_Y_TOP = 25, RAIL_Y_BOT = 95;
-const COMP_H = RAIL_Y_BOT - RAIL_Y_TOP; // 70
 
 function Battery({ x, closed: _closed }: { x: number; closed?: boolean }) {
   const cx = x + 20, top = RAIL_Y_TOP, bot = RAIL_Y_BOT;
