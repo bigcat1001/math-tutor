@@ -2,6 +2,8 @@ import type { Course } from '../../lib/types';
 import { unitPhy8aMotion } from './unit-phy8a-motion';
 import { unitPhy8aSound } from './unit-phy8a-sound';
 import { unitPhy8aLight } from './unit-phy8a-light';
+import { unitPhy8aStates } from './unit-phy8a-states';
+import { unitPhy8aDensity } from './unit-phy8a-density';
 import { unitPhy8bForce } from './unit-phy8b-force';
 import { unitPhy8bPressure } from './unit-phy8b-pressure';
 import { unitPhy8bBuoyancy } from './unit-phy8b-buoyancy';
@@ -17,6 +19,8 @@ export const physicsCourse: Course = {
     unitPhy8aMotion,
     unitPhy8aSound,
     unitPhy8aLight,
+    unitPhy8aStates,
+    unitPhy8aDensity,
     unitPhy8bForce,
     unitPhy8bPressure,
     unitPhy8bBuoyancy,
