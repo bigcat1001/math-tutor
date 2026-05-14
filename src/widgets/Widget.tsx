@@ -43,6 +43,14 @@ import { InverseFunctionPlotter } from './InverseFunctionPlotter';
 import { SimilarTriangles } from './SimilarTriangles';
 import { QuadraticPlotter } from './QuadraticPlotter';
 import { CircleTheorems } from './CircleTheorems';
+import { ScientistCharacter } from './ScientistCharacter';
+import { SpeedDistanceTime } from './SpeedDistanceTime';
+import { ForceVectors } from './ForceVectors';
+import { FrictionDemo } from './FrictionDemo';
+import { LeverBalance } from './LeverBalance';
+import { PulleySystem } from './PulleySystem';
+import { BuoyancyTank } from './BuoyancyTank';
+import { PressureColumn } from './PressureColumn';
 
 export function Widget({ spec }: { spec: WidgetSpec }) {
   switch (spec.kind) {
@@ -134,6 +142,22 @@ export function Widget({ spec }: { spec: WidgetSpec }) {
       return <QuadraticPlotter {...spec} />;
     case 'circleTheorems':
       return <CircleTheorems {...spec} />;
+    case 'scientistCharacter':
+      return <ScientistCharacter {...spec} />;
+    case 'speedDistanceTime':
+      return <SpeedDistanceTime {...spec} />;
+    case 'forceVectors':
+      return <ForceVectors {...spec} />;
+    case 'frictionDemo':
+      return <FrictionDemo {...spec} />;
+    case 'leverBalance':
+      return <LeverBalance {...spec} />;
+    case 'pulleySystem':
+      return <PulleySystem {...spec} />;
+    case 'buoyancyTank':
+      return <BuoyancyTank {...spec} />;
+    case 'pressureColumn':
+      return <PressureColumn {...spec} />;
     default:
       return <div className="widget widget-error">（这个互动暂时还没做好）</div>;
   }
