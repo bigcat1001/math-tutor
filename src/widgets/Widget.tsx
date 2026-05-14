@@ -37,6 +37,12 @@ import { RealNumberLine } from './RealNumberLine';
 import { RadicalSimplifier } from './RadicalSimplifier';
 import { QuadraticSolver } from './QuadraticSolver';
 import { PythagorasVisual } from './PythagorasVisual';
+import { CoordinatePlane } from './CoordinatePlane';
+import { LinearFunctionPlotter } from './LinearFunctionPlotter';
+import { InverseFunctionPlotter } from './InverseFunctionPlotter';
+import { SimilarTriangles } from './SimilarTriangles';
+import { QuadraticPlotter } from './QuadraticPlotter';
+import { CircleTheorems } from './CircleTheorems';
 
 export function Widget({ spec }: { spec: WidgetSpec }) {
   switch (spec.kind) {
@@ -116,6 +122,18 @@ export function Widget({ spec }: { spec: WidgetSpec }) {
       return <QuadraticSolver {...spec} />;
     case 'pythagorasVisual':
       return <PythagorasVisual {...spec} />;
+    case 'coordinatePlane':
+      return <CoordinatePlane {...spec} />;
+    case 'linearFunctionPlotter':
+      return <LinearFunctionPlotter {...spec} />;
+    case 'inverseFunctionPlotter':
+      return <InverseFunctionPlotter {...spec} />;
+    case 'similarTriangles':
+      return <SimilarTriangles {...spec} />;
+    case 'quadraticPlotter':
+      return <QuadraticPlotter {...spec} />;
+    case 'circleTheorems':
+      return <CircleTheorems {...spec} />;
     default:
       return <div className="widget widget-error">（这个互动暂时还没做好）</div>;
   }

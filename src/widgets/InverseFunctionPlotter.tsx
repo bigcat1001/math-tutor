@@ -41,9 +41,9 @@ export function InverseFunctionPlotter({ initialK }: Props) {
   const oy = toSvgY(0);
 
   const quadrantInfo = k > 0
-    ? '第一、三象限'
+    ? '第一、第三象限'
     : k < 0
-    ? '第二、四象限'
+    ? '第二、第四象限'
     : '（k=0，无双曲线）';
 
   return (
