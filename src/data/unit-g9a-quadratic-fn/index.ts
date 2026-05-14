@@ -1,0 +1,9 @@
+import type { Unit } from '../../lib/types';
+import { conceptQuadFnIntro } from './concept-1';
+
+export const unitG9aQuadraticFn: Unit = {
+  id: 'unit-g9a-quadratic-fn',
+  title: '二次函数(九上)',
+  intro: '一次函数(直线)→ 二次函数(抛物线)。中考必考"顶级压轴" — 顶点式 + 最值 + 与方程的关系。',
+  concepts: [conceptQuadFnIntro],
+};
