@@ -17,6 +17,7 @@ import { PercentBar } from './figures/PercentBar';
 import { CircleMini } from './figures/CircleMini';
 import { TermGrid } from './figures/TermGrid';
 import { AngleConditionMini } from './figures/AngleConditionMini';
+import { CoordinateMini } from './figures/CoordinateMini';
 
 export function ExplainSection({ blocks }: { blocks: ExplainBlock[] }) {
   return (
@@ -71,6 +72,8 @@ export function ExplainSection({ blocks }: { blocks: ExplainBlock[] }) {
             return <TermGrid key={i} rows={b.rows} cols={b.cols} cells={b.cells} />;
           case 'angleConditionMini':
             return <AngleConditionMini key={i} pairs={b.pairs} />;
+          case 'coordinateMini':
+            return <CoordinateMini key={i} points={b.points} />;
         }
       })}
     </section>
