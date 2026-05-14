@@ -12,6 +12,9 @@ import { unitPhy9aThermal } from './unit-phy9a-thermal';
 import { unitPhy9aCircuit } from './unit-phy9a-circuit';
 import { unitPhy9aOhmsLaw } from './unit-phy9a-ohms-law';
 import { unitPhy9aPower } from './unit-phy9a-power';
+import { unitPhy9bElectromagnetic } from './unit-phy9b-electromagnetic';
+import { unitPhy9bEnergy } from './unit-phy9b-energy';
+import { unitPhy9bInformation } from './unit-phy9b-information';
 
 // 物理 course — 单元会在后续 bundle 加入(沪教版初中物理八上→九下)
 export const physicsCourse: Course = {
@@ -31,6 +34,8 @@ export const physicsCourse: Course = {
     unitPhy9aCircuit,
     unitPhy9aOhmsLaw,
     unitPhy9aPower,
-    // 后续 bundle 注册
+    unitPhy9bElectromagnetic,
+    unitPhy9bEnergy,
+    unitPhy9bInformation,
   ],
 };
