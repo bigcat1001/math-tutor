@@ -69,6 +69,9 @@ export type ExplainBlock =
     }
   | { type: 'angleConditionMini';
       pairs: { angle1: number; angle2: number; label: string }[];
+    }
+  | { type: 'coordinateMini';
+      points: { x: number; y: number; label: string; color?: string }[];
     };
 
 // 交互演示组件的配置（判别联合，kind 决定用哪个组件）
@@ -257,6 +260,32 @@ export type WidgetSpec =
     }
   | { kind: 'pythagorasVisual';
       a: number; b: number;
+    }
+  | { kind: 'coordinatePlane';
+      xMin: number; xMax: number; yMin: number; yMax: number;
+      points: { x: number; y: number; label: string; color?: string }[];
+      showGrid?: boolean;
+      showAxes?: boolean;
+    }
+  | { kind: 'linearFunctionPlotter';
+      initialK: number;
+      initialB: number;
+      showAnnotations?: boolean;
+    }
+  | { kind: 'inverseFunctionPlotter';
+      initialK: number;
+    }
+  | { kind: 'similarTriangles';
+      ratio: number;
+      t1: [number, number][];
+    }
+  | { kind: 'quadraticPlotter';
+      a: number; b: number; c: number;
+      showVertex?: boolean;
+      showAxis?: boolean;
+    }
+  | { kind: 'circleTheorems';
+      centerAngle?: number;
     };
 
 // 一道练习题
