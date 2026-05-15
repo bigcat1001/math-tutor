@@ -82,7 +82,7 @@ export function ExerciseItem({ conceptId, exercise }: { conceptId: string; exerc
         <div className={`feedback ${correct ? 'right' : 'wrong'}`}>
           <strong>{correct ? '✓ 答对了！' : '✗ 再想想——'}</strong>
           <div className="why">{exercise.explain}</div>
-          {!correct && <button onClick={retry}>再做一遍</button>}
+          <button onClick={retry}>🔄 再做一遍</button>
         </div>
       )}
     </div>
