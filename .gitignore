@@ -28,3 +28,8 @@ dist-ssr
 
 # parent's manual backup
 backups/
+
+# 凭证文件 — 永远别入仓
+.deepseek_key
+腾讯云
+math-tutor-dist.tgz
