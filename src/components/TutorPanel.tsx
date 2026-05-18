@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { subjects } from '../data';
 import type { Concept, Subject, Unit } from '../lib/types';
 import { collectTutorSnippets, conceptToSnippet } from '../lib/tutorKnowledge';
-import { loadProfile } from '../lib/studentProfile';
+import { loadProfile, saveProfile, mergeProfile, type ProfilePatch } from '../lib/studentProfile';
 
 type Props = {
   subject: Subject;
@@ -15,6 +15,29 @@ type Message = {
   content: string;
   conceptId?: string;
 };
+
+async function triggerProfileUpdate(args: {
+  currentProfile: ReturnType<typeof loadProfile>;
+  conceptId: string;
+  conceptTitle: string;
+  messages: Array<{ role: 'teacher' | 'student'; content: string }>;
+}): Promise<void> {
+  if (args.messages.length < 6) return;
+  try {
+    const response = await fetch('/api/tutor/profile_update', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(args),
+    });
+    if (!response.ok) return;
+    const data = await response.json() as { patch: ProfilePatch | null };
+    if (!data.patch) return;
+    const merged = mergeProfile(loadProfile(), data.patch);
+    saveProfile(merged);
+  } catch {
+    // 静默失败:不影响主聊天
+  }
+}
 
 function makeInitialQuestion(concept: Concept): string {
   const firstExercise = concept.exercises[0]?.stem;
@@ -43,6 +66,27 @@ export function TutorPanel({ subject, unit, concept }: Props) {
 
   const currentSnippet = useMemo(() => conceptToSnippet(subject, unit, concept), [subject, unit, concept]);
 
+  const messagesRef = useRef<Message[]>([]);
+  useEffect(() => { messagesRef.current = messages; }, [messages]);
+
+  const lastConceptRef = useRef<{ id: string; title: string } | null>(null);
+
+  useEffect(() => {
+    const prev = lastConceptRef.current;
+    if (prev && prev.id !== currentId) {
+      const prevConceptMessages = messagesRef.current
+        .filter((m) => m.conceptId === prev.id)
+        .map((m) => ({ role: m.role, content: m.content }));
+      void triggerProfileUpdate({
+        currentProfile: loadProfile(),
+        conceptId: prev.id,
+        conceptTitle: prev.title,
+        messages: prevConceptMessages,
+      });
+    }
+    lastConceptRef.current = { id: currentId, title: concept.title };
+  }, [currentId, concept.title]);
+
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(storageKey);
@@ -68,6 +112,15 @@ export function TutorPanel({ subject, unit, concept }: Props) {
   const visibleMessages = messages.filter((message) => message.conceptId === currentId);
 
   function clearThread() {
+    const conceptMessages = messages
+      .filter((m) => m.conceptId === currentId)
+      .map((m) => ({ role: m.role, content: m.content }));
+    void triggerProfileUpdate({
+      currentProfile: loadProfile(),
+      conceptId: currentId,
+      conceptTitle: concept.title,
+      messages: conceptMessages,
+    });
     window.localStorage.removeItem(storageKey);
     setMessages(initialMessages);
     setDraft('');
