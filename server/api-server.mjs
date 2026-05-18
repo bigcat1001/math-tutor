@@ -166,6 +166,99 @@ async function handleTutorChat(req, res) {
   }
 }
 
+function buildProfileUpdatePrompt(payload) {
+  const { currentProfile, conceptId, conceptTitle, messages } = payload;
+  const summaryProfile = {
+    generalStrengths: currentProfile?.generalStrengths ?? [],
+    generalWeaknesses: currentProfile?.generalWeaknesses ?? [],
+    knownConcept: currentProfile?.perConcept?.[conceptId] ?? null,
+  };
+  const dialog = (messages || [])
+    .map((m) => `${m.role === 'teacher' ? '小老师' : 'AI学生'}: ${String(m.content || '').slice(0, 300)}`)
+    .join('\n');
+  return [
+    {
+      role: 'system',
+      content: [
+        '你是一个学习画像更新器。给你这节课的对话和现有画像,产出一个增量 patch。',
+        '',
+        '规则:',
+        '- 只写**这节课新观察到**的强项/弱点/关键时刻/追问点;不复述现有画像。',
+        '- 字段都可选,没有新观察就别填。',
+        '- 每条短句中文 ≤ 60 字。',
+        '- 输出**必须**是合法 JSON,且只输出 JSON,不要任何解释、不要 markdown 代码块包裹。',
+        '',
+        'JSON Schema:',
+        '{',
+        '  "generalStrengths": { "add": ["string"], "remove": ["string"] },',
+        '  "generalWeaknesses": { "add": ["string"], "remove": ["string"] },',
+        '  "perConcept": { "<conceptId>": { "keyMoments": ["string"], "needsFollowup": ["string"] } },',
+        '  "recentLogEntry": { "conceptId": "string", "summary": "string" }',
+        '}',
+      ].join('\n'),
+    },
+    {
+      role: 'user',
+      content: [
+        `## 现有画像精简版`,
+        JSON.stringify(summaryProfile, null, 2),
+        ``,
+        `## 这节课的 concept`,
+        `id: ${conceptId}`,
+        `title: ${conceptTitle}`,
+        ``,
+        `## 对话记录`,
+        dialog || '(空)',
+      ].join('\n'),
+    },
+  ];
+}
+
+async function handleProfileUpdate(req, res) {
+  if (!API_KEY) {
+    json(res, 200, { patch: null });
+    return;
+  }
+  try {
+    const payload = await readJson(req);
+    if (!payload || !payload.conceptId || !Array.isArray(payload.messages) || payload.messages.length < 6) {
+      json(res, 200, { patch: null });
+      return;
+    }
+    const messages = buildProfileUpdatePrompt(payload);
+    const response = await fetch(`${API_BASE}/chat/completions`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        model: MODEL,
+        messages,
+        temperature: 0.3,
+        max_tokens: 500,
+        stream: false,
+      }),
+    });
+    if (!response.ok) {
+      json(res, 200, { patch: null });
+      return;
+    }
+    const data = await response.json();
+    const raw = data.choices?.[0]?.message?.content || '';
+    let patch = null;
+    try {
+      const cleaned = raw.replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/i, '').trim();
+      patch = JSON.parse(cleaned);
+    } catch {
+      patch = null;
+    }
+    json(res, 200, { patch });
+  } catch (error) {
+    json(res, 200, { patch: null });
+  }
+}
+
 function serveStatic(req, res) {
   const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
   const requested = url.pathname === '/' ? '/index.html' : url.pathname;
@@ -185,6 +278,10 @@ const server = createServer(async (req, res) => {
   }
   if (req.method === 'POST' && req.url === '/api/tutor/chat') {
     await handleTutorChat(req, res);
+    return;
+  }
+  if (req.method === 'POST' && req.url === '/api/tutor/profile_update') {
+    await handleProfileUpdate(req, res);
     return;
   }
   if (req.method === 'GET' || req.method === 'HEAD') {
