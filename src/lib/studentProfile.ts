@@ -47,3 +47,38 @@ export function saveProfile(p: StudentProfile): void {
     // 隐私模式 / 配额满 → 静默忽略
   }
 }
+
+const CAP = {
+  generalStrengths: 5,
+  generalWeaknesses: 5,
+  keyMomentsPerConcept: 3,
+  followupPerConcept: 3,
+  charPerLine: 60,
+  perConceptCount: 30,
+  recentLogCount: 10,
+} as const;
+
+function trimStringArray(arr: string[], maxItems: number, maxChars: number): string[] {
+  return arr.slice(0, maxItems).map((s) => (s.length > maxChars ? s.slice(0, maxChars) : s));
+}
+
+export function trimProfile(p: StudentProfile): StudentProfile {
+  const trimmedPerConcept: StudentProfile['perConcept'] = {};
+  const entries = Object.entries(p.perConcept)
+    .sort(([, a], [, b]) => b.lastUpdated - a.lastUpdated)   // 新的在前
+    .slice(0, CAP.perConceptCount);
+  for (const [k, v] of entries) {
+    trimmedPerConcept[k] = {
+      keyMoments: trimStringArray(v.keyMoments, CAP.keyMomentsPerConcept, CAP.charPerLine),
+      needsFollowup: trimStringArray(v.needsFollowup, CAP.followupPerConcept, CAP.charPerLine),
+      lastUpdated: v.lastUpdated,
+    };
+  }
+  return {
+    version: 1,
+    generalStrengths: p.generalStrengths.slice(0, CAP.generalStrengths),
+    generalWeaknesses: p.generalWeaknesses.slice(0, CAP.generalWeaknesses),
+    perConcept: trimmedPerConcept,
+    recentLog: p.recentLog.slice(-CAP.recentLogCount),
+  };
+}
