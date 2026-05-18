@@ -112,10 +112,10 @@ export function buildPrompt(payload) {
 
 function buildProfileSection(profile, currentId) {
   const lines = ['## 你对小老师的累积观察'];
-  if (profile.generalStrengths.length) {
+  if (Array.isArray(profile.generalStrengths) && profile.generalStrengths.length) {
     lines.push(`强项：${profile.generalStrengths.join('、')}`);
   }
-  if (profile.generalWeaknesses.length) {
+  if (Array.isArray(profile.generalWeaknesses) && profile.generalWeaknesses.length) {
     lines.push(`弱点：${profile.generalWeaknesses.join('、')}`);
   }
   const cur = currentId ? profile.perConcept?.[currentId] : null;

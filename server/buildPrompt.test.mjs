@@ -51,7 +51,7 @@ describe('buildPrompt 注入 studentProfile', () => {
   test('没传 studentProfile 时,system message 不包含画像段', () => {
     const messages = buildPrompt({ current: baseCurrent, snippets: [], messages: [] });
     const system = messages.find((m) => m.role === 'system');
-    expect(system.content).not.toMatch(/对小老师的了解|强项|弱点/);
+    expect(system.content).not.toMatch(/累积观察|强项|弱点/);
   });
 
   test('传 studentProfile 时,system message 含强项/弱点段', () => {
@@ -115,5 +115,16 @@ describe('buildPrompt 注入 studentProfile', () => {
     expect(system.content).toMatch(/C summary/);
     expect(system.content).toMatch(/B summary/);
     expect(system.content).not.toMatch(/A summary/);
+  });
+
+  test('残缺 studentProfile (只有 version 没有 arrays) 不 throw', () => {
+    expect(() => {
+      buildPrompt({
+        current: baseCurrent,
+        snippets: [],
+        messages: [],
+        studentProfile: { version: 1 },
+      });
+    }).not.toThrow();
   });
 });
