@@ -1,5 +1,5 @@
 import { describe, test, expect, beforeEach } from 'vitest';
-import { emptyProfile, loadProfile, saveProfile, type StudentProfile } from './studentProfile';
+import { emptyProfile, loadProfile, saveProfile, trimProfile, type StudentProfile } from './studentProfile';
 
 describe('emptyProfile', () => {
   test('返回正确形状', () => {
@@ -47,8 +47,6 @@ describe('load/save', () => {
     expect(loadProfile()).toEqual(p);
   });
 });
-
-import { trimProfile } from './studentProfile';
 
 describe('trimProfile', () => {
   test('generalStrengths 超 5 条被截到 5', () => {
