@@ -1,5 +1,5 @@
 import { describe, test, expect, beforeEach } from 'vitest';
-import { emptyProfile, loadProfile, saveProfile, trimProfile, type StudentProfile } from './studentProfile';
+import { emptyProfile, loadProfile, saveProfile, trimProfile, mergeProfile, type StudentProfile, type ProfilePatch } from './studentProfile';
 
 describe('emptyProfile', () => {
   test('返回正确形状', () => {
@@ -98,5 +98,74 @@ describe('trimProfile', () => {
     expect(trimmed.recentLog).toHaveLength(10);
     expect(trimmed.recentLog[0].conceptId).toBe('c5');
     expect(trimmed.recentLog[9].conceptId).toBe('c14');
+  });
+});
+
+describe('mergeProfile', () => {
+  test('generalStrengths.add 追加且去重', () => {
+    const base = { ...emptyProfile(), generalStrengths: ['会举例'] };
+    const patch: ProfilePatch = {
+      generalStrengths: { add: ['会举例', '敢纠错'] },
+    };
+    const out = mergeProfile(base, patch);
+    expect(out.generalStrengths).toEqual(['会举例', '敢纠错']);
+  });
+
+  test('generalStrengths.remove 移除指定', () => {
+    const base = { ...emptyProfile(), generalStrengths: ['a', 'b', 'c'] };
+    const out = mergeProfile(base, { generalStrengths: { remove: ['b'] } });
+    expect(out.generalStrengths).toEqual(['a', 'c']);
+  });
+
+  test('perConcept 部分字段更新不影响其他字段', () => {
+    const base: StudentProfile = {
+      ...emptyProfile(),
+      perConcept: {
+        'a/b/c': { keyMoments: ['old km'], needsFollowup: ['old fu'], lastUpdated: 100 },
+      },
+    };
+    const patch: ProfilePatch = {
+      perConcept: { 'a/b/c': { keyMoments: ['new km'] } },
+    };
+    const out = mergeProfile(base, patch);
+    expect(out.perConcept['a/b/c'].keyMoments).toEqual(['new km']);
+    expect(out.perConcept['a/b/c'].needsFollowup).toEqual(['old fu']);
+    expect(out.perConcept['a/b/c'].lastUpdated).toBeGreaterThanOrEqual(100);
+  });
+
+  test('perConcept 新 concept 自动建空 entry', () => {
+    const base = emptyProfile();
+    const patch: ProfilePatch = {
+      perConcept: { 'new/concept/id': { keyMoments: ['首次'] } },
+    };
+    const out = mergeProfile(base, patch);
+    expect(out.perConcept['new/concept/id'].keyMoments).toEqual(['首次']);
+    expect(out.perConcept['new/concept/id'].needsFollowup).toEqual([]);
+  });
+
+  test('recentLogEntry 追加到 recentLog 末尾', () => {
+    const base = emptyProfile();
+    const patch: ProfilePatch = {
+      recentLogEntry: { conceptId: 'a/b/c', summary: '今天讲了负数' },
+    };
+    const out = mergeProfile(base, patch);
+    expect(out.recentLog).toHaveLength(1);
+    expect(out.recentLog[0].conceptId).toBe('a/b/c');
+    expect(out.recentLog[0].summary).toBe('今天讲了负数');
+    expect(typeof out.recentLog[0].ts).toBe('number');
+  });
+
+  test('垃圾 patch (非 object 字段) 被安全忽略', () => {
+    const base = emptyProfile();
+    const garbage = { generalStrengths: 'not-an-object', perConcept: 123 } as unknown as ProfilePatch;
+    const out = mergeProfile(base, garbage);
+    expect(out).toEqual(base);
+  });
+
+  test('mergeProfile 后自动应用 cap', () => {
+    const base = { ...emptyProfile(), generalStrengths: ['1','2','3','4'] };
+    const patch: ProfilePatch = { generalStrengths: { add: ['5', '6', '7'] } };
+    const out = mergeProfile(base, patch);
+    expect(out.generalStrengths).toHaveLength(5);
   });
 });

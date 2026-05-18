@@ -82,3 +82,68 @@ export function trimProfile(p: StudentProfile): StudentProfile {
     recentLog: p.recentLog.slice(-CAP.recentLogCount),
   };
 }
+
+export type ProfilePatch = {
+  generalStrengths?: { add?: string[]; remove?: string[] };
+  generalWeaknesses?: { add?: string[]; remove?: string[] };
+  perConcept?: Record<string, {
+    keyMoments?: string[];
+    needsFollowup?: string[];
+  }>;
+  recentLogEntry?: { conceptId: string; summary: string };
+};
+
+function isObj(x: unknown): x is Record<string, unknown> {
+  return typeof x === 'object' && x !== null && !Array.isArray(x);
+}
+
+function applyAddRemove(base: string[], patch: { add?: string[]; remove?: string[] } | undefined): string[] {
+  if (!isObj(patch)) return base;
+  let result = [...base];
+  if (Array.isArray(patch.remove)) {
+    result = result.filter((s) => !patch.remove!.includes(s));
+  }
+  if (Array.isArray(patch.add)) {
+    for (const item of patch.add) {
+      if (typeof item === 'string' && !result.includes(item)) result.push(item);
+    }
+  }
+  return result;
+}
+
+export function mergeProfile(base: StudentProfile, patch: ProfilePatch): StudentProfile {
+  if (!isObj(patch)) return base;
+
+  const next: StudentProfile = {
+    version: 1,
+    generalStrengths: isObj(patch.generalStrengths)
+      ? applyAddRemove(base.generalStrengths, patch.generalStrengths as { add?: string[]; remove?: string[] })
+      : base.generalStrengths,
+    generalWeaknesses: isObj(patch.generalWeaknesses)
+      ? applyAddRemove(base.generalWeaknesses, patch.generalWeaknesses as { add?: string[]; remove?: string[] })
+      : base.generalWeaknesses,
+    perConcept: { ...base.perConcept },
+    recentLog: [...base.recentLog],
+  };
+
+  if (isObj(patch.perConcept)) {
+    for (const [cid, cpatch] of Object.entries(patch.perConcept)) {
+      if (!isObj(cpatch)) continue;
+      const existing = next.perConcept[cid] ?? { keyMoments: [], needsFollowup: [], lastUpdated: 0 };
+      next.perConcept[cid] = {
+        keyMoments: Array.isArray(cpatch.keyMoments) ? cpatch.keyMoments.filter((s) => typeof s === 'string') : existing.keyMoments,
+        needsFollowup: Array.isArray(cpatch.needsFollowup) ? cpatch.needsFollowup.filter((s) => typeof s === 'string') : existing.needsFollowup,
+        lastUpdated: Date.now(),
+      };
+    }
+  }
+
+  if (isObj(patch.recentLogEntry)) {
+    const entry = patch.recentLogEntry as { conceptId?: unknown; summary?: unknown };
+    if (typeof entry.conceptId === 'string' && typeof entry.summary === 'string') {
+      next.recentLog.push({ ts: Date.now(), conceptId: entry.conceptId, summary: entry.summary });
+    }
+  }
+
+  return trimProfile(next);
+}
